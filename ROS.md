@@ -13,7 +13,7 @@
 Here are instructions for beginners:
 
 * Install [Ubuntu 12.04](http://howtoubuntu.org/how-to-install-ubuntu-12-04-precise-pangolin) on your laptop (you may use a virtual machine if you really want to). Get familiar with using the Bash terminal (a quick search for Bash tutorial brings up [this](http://cli.learncodethehardway.org/book/)). I recommend you go over this if you're not comfortable with using the terminal.
-* Install ROS by following instructions [here](http://wiki.ros.org/hydro/Installation/Ubuntu).
+* Install ROS Hydro (not Indigo for now) by following instructions [here](http://wiki.ros.org/hydro/Installation/Ubuntu).
 * Go over [these tutorials](http://wiki.ros.org/ROS/Tutorials) in this order: #1, #2, #3, #4, #5, #7, #9, #11, #13, #15, #16, and then the rest. 
 
 # How to set up a ROS system
