@@ -56,7 +56,7 @@ Consistency is the top priority. It doesn't matter what you think is better, wha
 Here's a summary (or cheat-sheet) that you should use (it's not comprehensive but should be a helpful pointer):
 ## Naming
 
-    The following should be under_scored: packages, topics, files, libraries, and variables (including function arguments).
+* The following should be under_scored: packages, topics, files, libraries, and variables (including function arguments).
 * Constants should be ALL_CAPITALS.
 * Classes should be CamelCased, while functions should be camelCased. (note the first character case)
 * Global variable name example: g_my_var (note g_ at beginning)
