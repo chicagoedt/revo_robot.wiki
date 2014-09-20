@@ -39,7 +39,7 @@ With ROS, you can write nodes in either C++ or Python (and they automatically wo
 
 # Useful ROS Tricks
 
-* When running a ROS node using `rosrun`, you can remap arguments or assign parameters as shown here.
+* When running a ROS node using `rosrun`, you can remap arguments or assign parameters as shown [here](http://wiki.ros.org/Nodes).
 * Make sure your package is set up right, and that your message files are being generated properly (very common kind of build error). 
 
 # Notes & Hints (useful things we learned along the way)
