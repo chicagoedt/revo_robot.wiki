@@ -1,0 +1,10 @@
+# How to get the stereo camera (Bumblebee2) up and running in ROS
+## Plug 'er in
+1. Plug the FireWire (IEEE1394) cable in. Note: the laptop FireWire port doesn't supply power. Refer to the next step.
+2. Connect the power pins on the Bumblebee connector (VCC is pin 11 and GND is pin 10) to a decent power supply. Give her a voltage around 14-15V and **make sure you limit the current to 1A.** Check the [manual](http://www.ptgrey.com/support/downloads/documents/Bumblebee2%20Getting%20Started%20Manual.pdf) for more.
+3. Check that the green light is on (on the front of the Bumblebee).
+
+## Start up the ROS nodes
+1. Start up the stereo 1394 camera driver: `roslaunch camera1394stereo stereo_camera.launch` . This node will now publish the raw images and camera_info to topics (probably `/stereo_camera`).
+2. Start up stereo_image_proc (the node that takes the two separate images and finds the disparity): `ROS_NAMESPACE=stereo_camera rosrun stereo_image_proc stereo_image_proc`. Note: make sure you set the ROS_NAMESPACE to the correct namespace (the prefix for the topic published by the camera driver above). Now the disparity and cloud images are being published to their topics.
+3. Now you can display the images if you want, or bag them, or whatever. To display the images: `rosrun image_view stereo_view stereo:=stereo_camera image:=image_raw`. To bag the images: `rosbag record -O my_bagfile_name.bag /stereo_camera/left/image_raw /stereo_camera/right/image_raw /stereo_camera/disparity`. Notice that you can choose your output file name and what topics to record (do **not** record all topics when running the camera, this will result in choppy framerates).
