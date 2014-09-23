@@ -49,29 +49,6 @@ With ROS, you can write nodes in either C++ or Python (and they automatically wo
 * Give yourself a pat on the back; this is pretty hardcore stuff, so it's normal to feel frustrated and challenged.
 * Most importantly, plan and design your code WAAAY before you actually START writing the code. First, make a sketch with pencil and paper. Then, try to fill it in with higher-level pseudo-code. Afterwards, write a comment block for each function (with proper documentation standards) explaining (in plain English) what it takes as parameters, what it does, and what it returns. 95% of the bug-catching and head-scratching will be done by now (automatically). Finally, fill in your beautiful comment blocks with actual code and run tests. 
 
-# Coding Style
-
-Consistency is the top priority. It doesn't matter what you think is better, what matters most is that the entire team uses a consistent style. Therefore, we should all conform to the official ROS standards here (for C++). For Python, just refer to this PEP8 link.
-
-Here's a summary (or cheat-sheet) that you should use (it's not comprehensive but should be a helpful pointer):
-## Naming
-
-* The following should be under_scored: packages, topics, files, libraries, and variables (including function arguments).
-* Constants should be ALL_CAPITALS.
-* Classes should be CamelCased, while functions should be camelCased. (note the first character case)
-* Global variable name example: g_my_var (note g_ at beginning)
-* Member variable name example: my_var_ (note trailing underscore) 
-
-## Licenses
-
-Please include a license statement at the beginning of every source code file. Check out the already-existing files in the repo for an example (just copy and paste them over). We use the GNU GPL license. Check out this article for Correctly Licensing.
-
-## Formatting
-
-* Indent each block using 2 spaces (don't use tab character).
-* Braces go on their own lines.
-* Use unsigned int instead of uint for portability. 
-
 # Books
 
 * [A Gentle Introduction to ROS](http://www.cse.sc.edu/~jokane/agitr/)
