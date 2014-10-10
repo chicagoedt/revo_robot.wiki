@@ -1,5 +1,7 @@
 ![Chicago EDT's IGVC robot Scipio](https://s3-us-west-2.amazonaws.com/chicagoedt/Scipio_Full_Assembly.png)
 
+**Under construction (moving over and merging repos/wikis from different hosts)**
+
 # What does it mean for Scipio to be successful? 
 
 
