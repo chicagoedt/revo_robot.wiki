@@ -5,7 +5,7 @@
 3. Check that the green light is on (on the front of the Bumblebee).
 
 ## Start up the ROS nodes
-1. Start up the stereo 1394 camera driver: `roslaunch camera1394stereo stereo_camera.launch` . This node will now publish the raw images and camera_info to topics (probably `/stereo_camera`).
+1. Start up the stereo 1394 camera driver: `roslaunch camera1394stereo stereo_camera.launch` . This node will now publish the raw images and camera_info to topics (probably `/stereo_camera`). An alternate camera driver someone should try out is [Pointgrey's driver](http://wiki.ros.org/pointgrey_camera_driver).
 2. Start up stereo_image_proc (the node that takes the two separate images and finds the disparity): `ROS_NAMESPACE=stereo_camera rosrun stereo_image_proc stereo_image_proc`. Note: make sure you set the ROS_NAMESPACE to the correct namespace (the prefix for the topic published by the camera driver above). Now the disparity and cloud images are being published to their topics.
 3. Now you can display the images if you want, or bag them, or whatever. 
     * To display the images: `rosrun image_view stereo_view stereo:=stereo_camera image:=image_raw`. 
