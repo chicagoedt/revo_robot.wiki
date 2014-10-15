@@ -10,3 +10,6 @@
 3. Now you can display the images if you want, or bag them, or whatever. 
     * To display the images: `rosrun image_view stereo_view stereo:=stereo_camera image:=image_raw`. 
     * To bag the images: `rosbag record -O my_bagfile_name.bag /stereo_camera/left/image_raw /stereo_camera/right/image_raw /stereo_camera/disparity`. Notice that you can choose your output file name and what topics to record (do **not** record all topics when running the camera, this will result in choppy framerates).
+
+## How to calibrate the Bumblebee2 (intrinsic parameters)
+TODO
