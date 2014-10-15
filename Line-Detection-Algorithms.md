@@ -12,3 +12,4 @@ The basic idea is to filter out the grass based on its hue (using HSV color sche
 3. Skeletonizing (erosion and dilation)
 4. Histogram backprojection to extract colors
 5. RANSAC and other related interpolation(?) methods
+6. Reconstructing a disparity image from pointcloud (to remove pixels from the image which are not on the ground e.g. barrels or sawhorses with white stripes on them)
