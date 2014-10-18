@@ -51,3 +51,21 @@ After downloading zip unzip it and go to that folder. Execute following command
 `./autogen.sh`
 followed by
 `./configure`
+followed by
+`make`
+
+Assuming there were no errors you should see binary file irqbalance in your folder. You can check it by issuing following command `file irqbalance`. Verify that this is ARM binary image. 
+
+Next step is to shutdown running irqbalance service before copying it.
+
+`service irqbalance stop`
+
+You can use `htop` or `top` or `ps -ef | grep irqbalance` to check is service is not running.
+
+Before we copy new image to /usr/sbin/ safe thing to do is to make a backup. 
+
+`cp /usr/sbin/irqbanance /usr/sbin/irqbalance.bak`. Now we are ready to copy new image.
+
+`cp irqbanance /usr/sbin/irqbalance`. Now are are ready to restart service.
+
+`service irqbalance start`. Again use `htop` or `ps -ef | grep irqbalance` to check if service is running
