@@ -93,6 +93,17 @@ Since Radxa board does not enable swap you should edit sysctl.conf and add few i
 
 `fs.suid_dumpable     = 1`
 
+Now we need to create /var/cores path where out code files will be places
+
+`sudo mkdir /var/cores`
+
+`sudo chown root:root /var/cores`
+
+`sudo chmod 770 /var/cores`
+
+Save your changes and exit from editor. Not you can issue `sudo sysctl -p /etc/sysctl.conf` to reload new changes
+
+
 To switch between DHCP and Static IP edit /etc/network/interfaces file
 You must uncommon one or the other 
 
