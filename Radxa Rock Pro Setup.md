@@ -18,8 +18,32 @@ If you intend to use internal NAND storage you need to download image radxa_rock
 
 # Creating Radxa/ROS Image
 
+# Booting From Image And Login
+After successful storage update (SD Card/NAND) you should be able to boot. There is a Serial headed on board that you might be able to connect using Serial TTL to USB and watch boot up process for any errors.
 
+When successfully booted you should have ssh access to Radxa board. Root login is disabled and you should use following credentials
 
-apt-get install autoconf libtool automake pkg-config make
+* User : Rock
+* Pass : Rock
+ 
+# Initial Setup
 
-Get Latest source from https://github.com/Irqbalance/irqbalance
+First thing is to install few usefull utilities that come handy in everyday use.
+
+`apt-get update`
+
+`apt-get install htop`
+
+Since Radxa image comes with mysql and apache2 services installed we ned to uninstall them since we will not have use for them. Please execute following
+
+`apt-get remove mysql`
+
+`apt-get remove apache2`
+
+Next this we need to update irqbalance (/usr/sbin/irqbalance) service since one one that did come with Radxa 14.04 image is leaking memory VERY FAST. To update irqbalance you need to install few missing utilities before building latest irqbalancer source.
+
+`apt-get install autoconf libtool automake pkg-config make`
+
+Next step is to get latest irqbalance source. You can clone or download zip from https://github.com/Irqbalance/irqbalance.
+
+Next step 
