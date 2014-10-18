@@ -1,3 +1,7 @@
+# ROS Standards (REP)
+
+There is way to many to list, so I will just attach the link for [ROS REPs](http://www.ros.org/reps/rep-0000.html). You can use this as a reference, but we strictly go by these standards, to avoid later confusion (i.e Right or Left handed axis)
+
 # C++
 
 Follow the [Google Style Guide](http://google-styleguide.googlecode.com/svn/trunk/cppguide.html).
