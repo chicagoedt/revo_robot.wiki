@@ -12,6 +12,17 @@ This document is based on radxa image radxa_rock_pro_ubuntu_14.04_server_140819_
 
 # Updating SD Card
 
+Insert your SD Card to SD Card reader under Mac OSX or Linux. Next this is do determine what device is mapped to your SD Card
+
+1. **Under Linux**
+   Open Terminal window and issue following command `sudo fdisl -l` or `df`. Please see what /dev/sd* points to your SD Card. Pay attention to size to help figure out which cad is your. If you select wrong device you next step will destroy all your data on that device. It could be your Hard Drive. For this example I will be using /dev/sdb device.
+
+   Now copy Master-Radxa-ROS-Image-14.04.img to your $HOME folder. At this point you are ready to write your image to SD card by issuing `dd of=/dev/sdb if=Master-Radxa-ROS-Image-14.04.img bs=1M`. This will copy Master-Radxa-ROS-Image-14.04.img (if - input file) to /dev/sdb (output file) using block size of 1Mb. Based on speed of your SD Card and Image size this process might take few hours. There is no output on screen still finish to error. Usually SD Card Reader/Writes are equipped with LED activity indicator.
+
+2. **Under Mac OS X**
+ Open Terminal window and issue following command `diskutil list`. Please see what /dev/disk* points to your SD Card. Pay attention to size to help figure out which cad is your. If you select wrong device you next step will destroy all your data on that device. It could be your Hard Drive. For this example I will be using /dev/disk2 device.
+
+   Now copy Master-Radxa-ROS-Image-14.04.img to your $HOME folder. At this point you are ready to write your image to SD card by issuing `dd of=/dev/disk2 if=Master-Radxa-ROS-Image-14.04.img bs=1M`. This will copy Master-Radxa-ROS-Image-14.04.img (if - input file) to /dev/sdb (output file) using block size of 1Mb. Based on speed of your SD Card and Image size this process might take few hours. There is no output on screen still finish to error. Usually SD Card Reader/Writes are equipped with LED activity indicator.
 
 # Updating  Internal NAND
 If you intend to use internal NAND storage you need to download image radxa_rock_pro_ubuntu_14.04_server_140819_update.zip. To update internal NAND you need to use Radxa tool found in download section on their website. Radxa update tool comes in Linux and Windows flavor.
@@ -101,4 +112,3 @@ In the right top corner selected SD Card you inserted. You should see two partit
 2. Linux
 
 By selecting Linux partition you can not resize it to be as small as possible. Make sure you leave some free space else you might have problem booting when restoring Master Image to other SD Cards. Also Make sure when writing Master Image to final SD Card you will need to use GParted and this time resize Linux partition to Maximum size by dragging the slider. Free space will be determined by your SD Card size.
-
