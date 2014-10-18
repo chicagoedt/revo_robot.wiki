@@ -27,8 +27,6 @@ Insert your SD Card to SD Card reader under Mac OSX or Linux. Next this is do de
 # Updating  Internal NAND
 If you intend to use internal NAND storage you need to download image radxa_rock_pro_ubuntu_14.04_server_140819_update.zip. To update internal NAND you need to use Radxa tool found in download section on their website. Radxa update tool comes in Linux and Windows flavor.
 
-# Creating Radxa/ROS Image
-
 # Booting From Image And Login
 After successful storage update (SD Card/NAND) you should be able to boot. There is a Serial headed on board that you might be able to connect using Serial TTL to USB and watch boot up process for any errors.
 
@@ -37,7 +35,7 @@ When successfully booted you should have ssh access to Radxa board. Root login i
 * User : Rock
 * Pass : Rock
  
-# Initial Setup
+# Removing and Installing packages
 
 First thing is to install few usefull utilities that come handy in everyday use.
 
@@ -80,6 +78,36 @@ Before we copy new image to /usr/sbin/ safe thing to do is to make a backup.
 `cp irqbanance /usr/sbin/irqbalance`. Now are are ready to restart service.
 
 `service irqbalance start`. Again use `htop` or `ps -ef | grep irqbalance` to check if service is running
+
+# Initial Setup
+
+Since Radxa board does not enable swap you should edit sysctl.conf and add few items at the bottom of file.
+
+`vi /etc/sysctl.conf` and add all listed lines below
+
+`vm.swappiness = 0`
+
+`kernel.core_pattern  = /var/cores/%e-%h-%p.core`
+
+`kernel.core_uses_pid = 1`
+
+`fs.suid_dumpable     = 1`
+
+To switch between DHCP and Static IP edit /etc/network/interfaces file
+You must uncommon one or the other 
+
+**To setup eth0 in dhcp mode remove leading # mark**
+
+    auto eth0
+    # iface eth0 inet dhcp
+
+**To setup eth0 in static mode remove leading # mark**
+
+    auto eth0
+    # iface eth0 inet static
+    # address 192.168.1.5
+    # netmask 255.255.255.0
+    # gateway 192.168.1.254
 
 # Updating System
 
