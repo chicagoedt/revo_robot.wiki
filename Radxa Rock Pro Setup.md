@@ -69,3 +69,36 @@ Before we copy new image to /usr/sbin/ safe thing to do is to make a backup.
 `cp irqbanance /usr/sbin/irqbalance`. Now are are ready to restart service.
 
 `service irqbalance start`. Again use `htop` or `ps -ef | grep irqbalance` to check if service is running
+
+# Updating System
+
+At this point if is a great time to update entire system from online repo.
+
+`apt-get update` followed by `apt-get dist-upgrade`
+
+When update finished reboot Radxa and log back in to perform cleanup.
+
+`reboot` or `shutdown -r now`
+
+# Installing ROS
+
+# Performin final cleanup before making Master Image
+
+At this point there might be various packages left in cache that needs to be cleanup so out final Master image will be smaller. 
+
+`apt-get purge` followed by `apt-get autoremove` followed by `apt-get autocleaan`
+
+At this point we can shutdown the board. Make sure you give about 1 minute (to be safe) for board to shutdown all services before unplugging power. Removing SD Card or power prematurely will corrupt SD Card.
+
+Now remove SD Card and place it in SD Card reader under Ubuntu.
+
+# Resizing image using gpart
+
+Install GParted utility if missing by issuing `apt-get install gpart`. Not that GParted is installed and SD Card inserted to SD Card reader run `gpart` from Terminal window.
+In the right top corner selected SD Card you inserted. You should see two partitions.
+
+1. Windows
+2. Linux
+
+By selecting Linux partition you can not resize it to be as small as possible. Make sure you leave some free space else you might have problem booting when restoring Master Image to other SD Cards. Also Make sure when writing Master Image to final SD Card you will need to use GParted and this time resize Linux partition to Maximum size by dragging the slider. Free space will be determined by your SD Card size.
+
