@@ -31,19 +31,23 @@ When successfully booted you should have ssh access to Radxa board. Root login i
 First thing is to install few usefull utilities that come handy in everyday use.
 
 `apt-get update`
-
+followed by
 `apt-get install htop`
 
 Since Radxa image comes with mysql and apache2 services installed we ned to uninstall them since we will not have use for them. Please execute following
 
 `apt-get remove mysql`
-
+followed by
 `apt-get remove apache2`
 
-Next this we need to update irqbalance (/usr/sbin/irqbalance) service since one one that did come with Radxa 14.04 image is leaking memory VERY FAST. To update irqbalance you need to install few missing utilities before building latest irqbalancer source.
+Next step is to update irqbalance (/usr/sbin/irqbalance) service since one that did come with Radxa 14.04 image is leaking memory VERY FAST. To update irqbalance you need to install few missing utilities before building latest irqbalancer source.
 
 `apt-get install autoconf libtool automake pkg-config make`
 
 Next step is to get latest irqbalance source. You can clone or download zip from https://github.com/Irqbalance/irqbalance.
 
-Next step 
+After downloading zip unzip it and go to that folder. Execute following command
+
+`./autogen.sh`
+followed by
+`./configure`
