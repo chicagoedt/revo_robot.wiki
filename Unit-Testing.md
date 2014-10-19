@@ -1,0 +1,1 @@
+Here will be shown how to create simple unit test using the gTest framework and ROS.
