@@ -38,13 +38,31 @@ _Never work directly straight off the main Software_IGVC repo. Any changes shoul
 
 ### Simulation Branch (New Features/Implementations)
 This is where everybody should **ALWAYS** start to write any of their new code. Say for example you wanted to write a driver for v3000 Rocket Booster that would make Scipio finish the course in under -52.3 seconds (yes negative); you would first start by switching to the `simulation` branch. 
-When you are on the simulation branch, there should be no code related to real-world scipio (i.e roboteq_driver, nmea_navsat_driver, etc.)
+
+When you are on the simulation branch, there should be no code related to real-world scipio (i.e roboteq_driver, nmea_navsat_driver, etc.) written/added there. This branch is PURELY for base-concepts like configuring the nav-stack, etc. 
+
+_**Once you get your node/package to work in gazebo**_, _merge_ (not pull request) your changes into YOUR development branch. Be sure to ONLY merge your node related stuff; so that means DO NOT MERGE ANY SIMULATION RELATED STUFF into the development branch. 
 
 * _How do you test your code?_
     * You will be using the gazebo simulation model for Scipio, which is already configured with all the same sensors as the real life Scipio. 
 
+* _Okay so then how do I use this simulated Scipio model?_
+    * Refer to the "**How to run/use Scipio in Gazebo**"
+
+Once you have a steady working node in Gazebo, merge the code to your development branch (like described above), and try to test out your code on your own computer (yes, put your computer into the Scipio drawer, and plug in all the USB cables, thats of course if you can). 
+
+* Excuse me sir, we need to buy new sensors because these don't want to work with my computer; i think they are broken.
+    * I can assure you the sensors are fine, its probably just a driver issue/kernel module thats missing or broken on your computer. But if you can't fix it, submit a pull request with the simulation code you have and the team will look over it, give you feedback so you can fix some things, and then you can test your code on the computer inside of Scipio (ARM board, laptop, whatever..)
 
 
+### Development (Testing on Real-World Scipio)
+So once you have merged your changes into the development branch from the simulation branch, you will now basically be testing to see how your package/node reacts in a Real-World environment, not just a near-perfect simulated world. This is where you actually will need to have the entire Scipio up and running (or at least whatever sensors/nodes/etc that you need).
+
+**--->** _There should be **no simulation-related** things in this branch._ **<---**
+
+**Things to do while on development branch**
+
+* [Unit Tests](https://github.com/chicagoedt/Software_IGVC/wiki/Unit-Testing)
 
 ## Running Scipio
 * ??
