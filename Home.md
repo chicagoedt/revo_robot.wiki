@@ -4,6 +4,25 @@
 ## ROS
 * Install ROS [Hydro](http://wiki.ros.org/hydro/Installation). We are currently porting over to Indigo, only thing that is keeping us from being completely on Indigo is some Gazebo ROS plugins. Should be 100% ported by November.
 
+### Quick Setup
+
+Open up terminal
+Type these things:
+`cd ~`
+`mkdir -p edt/igvc_ws/`
+Then go to github, and log in onto your account.
+Fork this repo, which will basically make your own personal copy to mess around with
+Copy the URL for YOUR forked repo, not the master EDT repo
+Go back to terminal and type
+`git clone [enter the URL here] src`
+`cd src`
+`rm -rf camera1394stereo`
+`rm -rf gps_goal`
+`rm -rf simple_navigation_goals`
+`cd ..`
+`catkin_make`
+
+
 ## Using Scipio Code
 
 1.  Go to wherever your catkin workspace is
