@@ -13,3 +13,7 @@
 
 ## How to calibrate the Bumblebee2 (intrinsic parameters)
 TODO
+
+# How to get the USB monoscopic camera up and running in ROS
+1. Plug USB cable in (this is important and cause of 80% of our WTF moments)
+2. Start up the `usb_cam` ROS node (USB camera driver). You can just use launch files (look in the launch folder inside the `line_detection` package).
