@@ -17,3 +17,5 @@ TODO
 # How to get the USB monoscopic camera up and running in ROS
 1. Plug USB cable in (this is important and cause of 80% of our WTF moments)
 2. Start up the `usb_cam` ROS node (USB camera driver). You can just use launch files (look in the launch folder inside the `line_detection` package).
+3. Make sure the `image_proc` node is running. It's just a node that takes in your raw image data (from `usb_cam`) and removes distortion. It publishes `image_rect_color`, which is probably what you want to use. You can find that in the launch files mentioned above.
+4. You can bag images and stuff if you want (see the Bumblebee section above).
