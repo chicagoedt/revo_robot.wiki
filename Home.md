@@ -7,19 +7,33 @@
 ### Quick Setup
 
 Open up terminal
+
 Type these things:
+
 `cd ~`
+
 `mkdir -p edt/igvc_ws/`
+
 Then go to github, and log in onto your account.
+
 Fork this repo, which will basically make your own personal copy to mess around with
+
 Copy the URL for YOUR forked repo, not the master EDT repo
+
 Go back to terminal and type
+
 `git clone [enter the URL here] src`
+
 `cd src`
+
 `rm -rf camera1394stereo`
+
 `rm -rf gps_goal`
+
 `rm -rf simple_navigation_goals`
+
 `cd ..`
+
 `catkin_make`
 
 
