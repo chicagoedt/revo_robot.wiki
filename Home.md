@@ -69,6 +69,20 @@ After that, type:
 
 `roslaunch sick_tim sick_tim551` (auto-tab to get the full name)
 
+The sicktim laser should now be running.
+
+To view the data, open rViz
+
+`rosrun rviz rviz`
+
+Then in the top left corner, there will be a option for "Global Frame". Click the drop down and select "laser"
+
+Then in the bottom left corner, there is a "add" button. Select the "LaserScan" type and click add.
+
+Then make dropdown the LaserScan item you just added, and set the "topic" parameter (it should be /scan )
+
+You should feel cool now
+
 
 
 
