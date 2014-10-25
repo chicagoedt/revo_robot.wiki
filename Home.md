@@ -28,6 +28,8 @@ Go back to terminal and type
 
 `rm -rf camera1394stereo`
 
+`rm -rf sick_tim3xx`
+
 `rm -rf gps_goal`
 
 `rm -rf simple_navigation_goals`
@@ -35,6 +37,39 @@ Go back to terminal and type
 `cd ..`
 
 `catkin_make`
+
+`sudo apt-get install ros-indigo-sick-tim`
+
+Then go to this website: `https://github.com/uos/sick_tim`
+
+Change the branch to the indigo
+
+On the right hand side there will be a option to "Download zip"
+
+If it doesnt ask you where to save, then it already just saved it to your Downloads folder on your computer.
+If it asks you, install it to your downloads lol
+
+Open up your file browser and go to your Downloads folder
+
+Double click on the sick_tim-indigo.zip
+
+It will open up a extractor, and then go into that folder, and single click on the `udev` folder, and then click extract
+
+Go to terminal and type:
+
+`cd ~/Downloads/udev`
+
+`ls -l` 
+
+`gedit README.txt` Or whatever its called
+
+Then just read what they tell you to do
+
+After that, type:
+
+`roslaunch sick_tim sick_tim551` (auto-tab to get the full name)
+
+
 
 
 ## Using Scipio Code
