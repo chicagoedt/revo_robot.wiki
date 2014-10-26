@@ -4,7 +4,7 @@
 
 # Line Detection ROS nodes
 ## 2014 line_detector (still under development and being changed)
-This is the current line_detection node that was used for 2014 IGVC. The algorithm is described in [this wiki page as #1 and called Backproject-Skeletonize](https://github.com/chicagoedt/Software_IGVC/wiki/Line-Detection-Algorithms#list-of-comprehensive-fleshed-out-algorithms-to-be-prototyped-and-tested). 
+This is the current line_detection node that was used for 2014 IGVC. The algorithm is described in [this wiki page as #1 and called BackprojectGrass-Skeletonize](https://github.com/chicagoedt/Software_IGVC/wiki/Line-Detection-Algorithms#list-of-comprehensive-fleshed-out-algorithms-to-be-prototyped-and-tested). 
 
 ### Node requirements:
 1. you must have a [training .png file](https://drive.google.com/file/d/0B1Ba5iax8CW8aEYtVWh0Q1Z6NU0/view?usp=sharing) placed in `<line_detection_package>/misc/training_images/` and called `training_for_backprojection_1.png`.
