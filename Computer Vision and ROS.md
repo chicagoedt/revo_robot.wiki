@@ -20,6 +20,9 @@ This is the current line_detection node that was used for 2014 IGVC. The algorit
 ### Important launch files:
 * For running the node and viewing both input and output images, run the `only_line_detection_and_image_view.launch` file. This is the most useful launch file to run for testing and debugging.
 
+### TODO's
+* Use ROS parameters to change the parameters (dynamic reconfigure would be epic).
+
 # General Overview
 **ignore this section for now**
 
