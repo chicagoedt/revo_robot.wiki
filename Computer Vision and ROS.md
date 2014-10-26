@@ -1,6 +1,9 @@
-**ignore this page for now**
+# ROS and Images and OpenCV
+## Useful links
+* [Notes on Images in ROS](http://www.cse.sc.edu/~jokane/teaching/574/notes-images.pdf)
 
 # General Overview
+**ignore this section for now**
 
 ## First Approach
 * Stereo camera driver node publishes raw image topics.
