@@ -18,7 +18,7 @@ This is the current line_detection node that was used for 2014 IGVC. The algorit
 * `/line_data`, which is of type `sensor_msgs/PointCloud2`. This is the actual output intended to be thrown into the map as pointcloud data.
 
 ### Important launch files:
-* For running the node and viewing both input and output images, run the `only_line_detection_and_image_view.launch` file.
+* For running the node and viewing both input and output images, run the `only_line_detection_and_image_view.launch` file. This is the most useful launch file to run for testing and debugging.
 
 # General Overview
 **ignore this section for now**
