@@ -3,22 +3,21 @@
 * [Notes on Images in ROS](http://www.cse.sc.edu/~jokane/teaching/574/notes-images.pdf)
 
 # Line Detection ROS nodes
-## How to run the nodes
-### 2014 line_detector (still under development and being changed)
+## 2014 line_detector (still under development and being changed)
 This is the current line_detection node that was used for 2014 IGVC. The algorithm is described in [this wiki page as #1 and called Backproject-Skeletonize](https://github.com/chicagoedt/Software_IGVC/wiki/Line-Detection-Algorithms#list-of-comprehensive-fleshed-out-algorithms-to-be-prototyped-and-tested). 
 
-#### Node requirements:
+### Node requirements:
 1. you must have a [training .png file](https://drive.google.com/file/d/0B1Ba5iax8CW8aEYtVWh0Q1Z6NU0/view?usp=sharing) placed in `<line_detection_package>/misc/training_images/` and called `training_for_backprojection_1.png`.
 2. OpenCV needs to be installed (cv_bridge is no longer required).
 
-#### Subscribed Topics:
+### Subscribed Topics:
 * `/camera/image_raw/compressed`, which is of type `sensor_msgs/CompressedImage`. This is basically the input image.
 
-#### Published Topics:
+### Published Topics:
 * `/line_image`, which is of type `sensor_msgs/CompressedImage`. This is an optional output image (used for debugging and checking the algorithm for finding lines). It's just a black image with white pixels where the lines are found.
 * `/line_data`, which is of type `sensor_msgs/PointCloud2`. This is the actual output intended to be thrown into the map as pointcloud data.
 
-#### Important launch files:
+### Important launch files:
 * For running the node and viewing both input and output images, run the `only_line_detection_and_image_view.launch` file.
 
 # General Overview
