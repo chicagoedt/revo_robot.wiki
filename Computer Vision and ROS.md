@@ -21,7 +21,7 @@ This is the current line_detection node that was used for 2014 IGVC. The algorit
 * For running the node and viewing both input and output images, run the `only_line_detection_and_image_view.launch` file. This is the most useful launch file to run for testing and debugging. It also launches the `rqt_reconfigure` to change the parameters using `dynamic_reconfigure`. This should help you figure out what parameter values to use for the algorithm.
 
 ### TODO's
-* Use ROS parameters to change the parameters (dynamic reconfigure would be epic).
+* ~~Use ROS parameters to change the parameters (dynamic reconfigure would be epic). ~~ Correction: dynamic_reconfigure **is** epic! I know because I tried it... It's done! :)
 
 # General Overview
 **ignore this section for now**
