@@ -22,6 +22,7 @@ This is the current line_detection node that was used for 2014 IGVC. The algorit
 
 ### TODO's
 * ~~Use ROS parameters to change the parameters (dynamic reconfigure would be epic). ~~ Correction: dynamic_reconfigure **is** epic! I know because I tried it... It's done! :)
+* Look for [open issues with "vision" label](https://github.com/chicagoedt/Software_IGVC/issues?q=is%3Aopen+is%3Aissue+label%3Avision)
 
 # General Overview
 **ignore this section for now**
