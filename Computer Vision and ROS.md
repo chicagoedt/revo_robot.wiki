@@ -21,6 +21,7 @@ This is the current line_detection node that was used for 2014 IGVC. The algorit
 ### Node requirements:
 1. you must have a [training .png file](https://drive.google.com/file/d/0B1Ba5iax8CW8aEYtVWh0Q1Z6NU0/view?usp=sharing) placed in `<line_detection_package>/misc/training_images/` and called `training_for_backprojection_1.png`.
 2. OpenCV needs to be installed (cv_bridge is no longer required).
+3. Uses `dynamic_reconfigure` (just run `rqt_reconfigure` node to change its parameters).
 
 ### Subscribed Topics:
 * `/camera/image_raw/compressed`, which is of type `sensor_msgs/CompressedImage`. This is basically the input image.
