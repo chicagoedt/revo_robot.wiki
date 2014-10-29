@@ -13,7 +13,7 @@
 
 # Line Detection ROS nodes
 ## image_resizer
-This node takes in CompressedImage messages, resizes them (using input from dynamic_reconfigure), then publishes them to `/resized_image/compressed` topic as CompressedImage messages. This node is currently used to convert 1080p rosbag image files to lower resolutions (by running this node and rosbagging its output). Note that this changes the topic of the images. 
+This node takes in CompressedImage messages, resizes them (using input from dynamic_reconfigure), then publishes them to `/resized_image/compressed` topic as CompressedImage messages. This node is currently used to convert 1080p rosbag image files to lower resolutions (by running this node and rosbagging its output). Note that this changes the topic of the images. You can just [remap the topics](http://answers.ros.org/question/9248/how-do-you-remap-a-topic/) from the rosbag to fix that.
 ### Node requirements:
 1. OpenCV needs to be installed.
 2. Uses `dynamic_reconfigure` (just run `rqt_reconfigure` node to change its parameters).
