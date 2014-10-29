@@ -15,6 +15,10 @@ This node takes in CompressedImage messages, resizes them (using input from dyna
 ### Published Topics:
 * `/resized_image`, which is of type `sensor_msgs/CompressedImage`. This is the output.
 
+### Important launch files:
+* `image_resizer.launch` to just run the node and `rqt_reconfigure`.
+* `image_resizer_view.launch` to run the node, `rqt_reconfigure`, and two `image_view` nodes (one for input image and one for output image).
+
 ## 2014 line_detector (still under development and being changed)
 This is the current line_detection node that was used for 2014 IGVC. The algorithm is described in [this wiki page as #1 and called BackprojectGrass-Skeletonize](https://github.com/chicagoedt/Software_IGVC/wiki/Line-Detection-Algorithms#list-of-comprehensive-fleshed-out-algorithms-to-be-prototyped-and-tested). 
 
