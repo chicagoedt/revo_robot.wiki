@@ -41,6 +41,24 @@ This is the current line_detection node that was used for 2014 IGVC. The algorit
 * ~~Use ROS parameters to change the parameters (dynamic reconfigure would be epic).~~ Correction: dynamic_reconfigure **is** epic! I know because I tried it... It's done! :)
 * Look for [open issues with "vision" label](https://github.com/chicagoedt/Software_IGVC/issues?q=is%3Aopen+is%3Aissue+label%3Avision)
 
+## Backproject-noskel
+Modified version of Backprojection-skeletonize, except it skips the adaptive-threshold (for intensity) + skeletonize filter at the end. This effectively lets it output an image with different intensity values instead of having a binary single-pixel width lines. This should be considered as a good starting point to run more line detection algorithms on (such as Hough, RANSAC, etc.) Refer to the [wiki page on line detection algorithms](https://github.com/chicagoedt/Software_IGVC/wiki/Line-Detection-Algorithms).
+
+### Node requirements:
+1. you must have a [training .png file](https://drive.google.com/file/d/0B1Ba5iax8CW8aEYtVWh0Q1Z6NU0/view?usp=sharing) placed in `<line_detection_package>/misc/training_images/` and called `training_for_backprojection_1.png`.
+2. OpenCV needs to be installed (cv_bridge is no longer required).
+3. Uses `dynamic_reconfigure` (just run `rqt_reconfigure` node to change its parameters).
+
+### Subscribed Topics:
+* `/camera/image_raw/compressed`, which is of type `sensor_msgs/CompressedImage`. This is basically the input image.
+
+### Published Topics:
+* `/line_image`, which is of type `sensor_msgs/CompressedImage`. This is an optional output image (used for debugging and checking the algorithm for finding lines). It's essentially a black image with white pixels, whose intensity values indicate probability of belonging to a line.
+* `/line_data`, which is of type `sensor_msgs/PointCloud2`. This is the actual output intended to be thrown into the map as pointcloud data.
+
+### Important launch files:
+* `backprojectgrass_noskel_image_view_reconfig.launch` basically runs the entire thing with `rqt_reconfigure` and two `image_view` nodes (one for input image and one for output image).
+
 # General Overview
 **ignore this section for now**
 
