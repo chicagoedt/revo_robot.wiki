@@ -3,6 +3,18 @@
 * [Notes on Images in ROS](http://www.cse.sc.edu/~jokane/teaching/574/notes-images.pdf)
 
 # Line Detection ROS nodes
+## image_resizer
+This node takes in CompressedImage messages, resizes them (using input from dynamic_reconfigure), then publishes them to `/resized_image/compressed` topic as CompressedImage messages.
+### Node requirements:
+1. OpenCV needs to be installed.
+2. Uses `dynamic_reconfigure` (just run `rqt_reconfigure` node to change its parameters).
+
+### Subscribed Topics:
+* `/camera/image_raw/compressed`, which is of type `sensor_msgs/CompressedImage`. This is basically the input image.
+
+### Published Topics:
+* `/resized_image`, which is of type `sensor_msgs/CompressedImage`. This is the output.
+
 ## 2014 line_detector (still under development and being changed)
 This is the current line_detection node that was used for 2014 IGVC. The algorithm is described in [this wiki page as #1 and called BackprojectGrass-Skeletonize](https://github.com/chicagoedt/Software_IGVC/wiki/Line-Detection-Algorithms#list-of-comprehensive-fleshed-out-algorithms-to-be-prototyped-and-tested). 
 
