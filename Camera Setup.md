@@ -1,3 +1,18 @@
+# How to get the DUO mini-lx camera up and running in ROS (using our [ROS driver](https://github.com/l0g1x/DUO-Camera-ROS))
+## Installing the SDK and libraries (essentially just DUOLib.h and libduo.so), assuming Ubuntu
+
+1. 
+2. 
+3.
+ 
+## Use the [ROS driver](https://github.com/l0g1x/DUO-Camera-ROS)
+1. Fork the [repository for the driver](https://github.com/l0g1x/DUO-Camera-ROS).
+2. Clone your fork onto your hard drive (to make a local copy). Make sure it's placed inside `<your_catkin_ws>/src/`, because it's just another ROS package.
+3. Now you can build using `catkin_make` and it should work. Use `rosrun duo3d_ros duo_node` to run it.
+
+## Obviously, you have to have the DUO mini-lx camera connected through USB.
+1. Don't break it. Seriously, Krystian will **kill** you! In general, you should never have access to it without Krystian's direct supervision.
+
 # How to get the stereo camera (Bumblebee2) up and running in ROS
 ## Plug 'er in
 1. Plug the FireWire (IEEE1394) cable in. Note: the laptop FireWire port doesn't supply power. Refer to the next step.
