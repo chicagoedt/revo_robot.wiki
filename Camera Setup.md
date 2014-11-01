@@ -1,9 +1,10 @@
 # How to get the DUO mini-lx camera up and running in ROS (using our [ROS driver](https://github.com/l0g1x/DUO-Camera-ROS))
-## Installing the SDK and libraries (essentially just DUOLib.h and libduo.so), assuming Ubuntu
+## Installing the SDK and libraries (essentially just DUOLib.h and libduo.so), assuming Ubuntu 12.04 (should work on 14.04 but not tested)
 
-1. 
-2. 
-3.
+1. Copy the entire DUOSDK folder into `/usr/local/`. Export the variable `DUO_SDK` to point to that folder. Just place this in your .bashrc file: `export DUO_SDK=/usr/local/DUOSDK`.
+2. Copy the file `libduo.so` into `/usr/local/lib`.
+3. Copy the file `DUOLib.h` into `/usr/local/include`.
+4. Make sure all the above three files/folders have correct permissions (just run `sudo chmod -R 775 DUOSDK/` for example, to change the permissions of the DUOSDK folder to rwxrwxr-x recursively). Just do that for all three files. Note: you **might** have to also change ownership to your username (look at `chown` command).
  
 ## Use the [ROS driver](https://github.com/l0g1x/DUO-Camera-ROS)
 1. Fork the [repository for the driver](https://github.com/l0g1x/DUO-Camera-ROS).
