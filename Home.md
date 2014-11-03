@@ -1,5 +1,47 @@
 ![Chicago EDT's IGVC robot Scipio](https://s3-us-west-2.amazonaws.com/chicagoedt/Scipio_Full_Assembly.png)
 
+
+#TASKS
+
+##Line-Detection 
+The major things we need to get done: 
+
+* Determine whether monochrome (black and white) images are sufficient enough to perform line detection algorithms
+
+* If they are not, use build on Basheer’s code from last year
+
+* Research how to implement a RANSAC algorithm (create a “line of best fit” through the points we come up with)
+
+* Point Cloud Ground Plane Extraction (we don’t want the point clouds of the ground, just the barrels)
+
+* Filter out grass of image
+
+* Good place to start http://en.wikipedia.org/wiki/Edge_detection#See_also
+
+##Flag-Detection
+Yes i am planning that we get this far this year, so we will need to detect the blue or red flags at the very end of the run, in order to go into the correct final lane. If you don’t know what I’m talking about, go to igvc’s website and they have a section about it in the rules pdf.
+
+* Feature Detection (Region of interest that contains blue or red colors)
+
+* Create a fake object in the lane we do not want to go through
+
+* Give a local navigation goal to go through the flags
+
+##Fence-Hole-Detection
+This is something that i think we can implement, and it can definitely save us time. When we are searching for a hole through the middle fences, we will not be searching for white lines. This decision of when to turn off the line detection and do Fence Hole Detection will be determined by the state machine which i will talk about later. By ‘turning off’ or suppressing line detection from performing calculations, this will allow us to use the same amount of CPU usage when looking for the fences. However, this might not work (the suppressing line detection, incase we get close to the outside border when trying to detect the hole in the fence. Need to think about this more.
+
+* Edge Detection, the fences will be the same height across the middle (+- 5cm)
+
+* Just a idea: Create a rectangle using opencv, and whenever there is a break in the rectangle, list the area and a probable hole.
+
+
+##JAUS
+Let take what was made during DEIMOS, and try to fix it up, since i heard it did a more or less decent job. 
+
+* Wrap ROS around it to publish a cmd_vel topic 
+
+
+
 # How to Use Scipio
 ## ROS
 * Install ROS [Hydro](http://wiki.ros.org/hydro/Installation). We are currently porting over to Indigo, only thing that is keeping us from being completely on Indigo is some Gazebo ROS plugins. Should be 100% ported by November.
