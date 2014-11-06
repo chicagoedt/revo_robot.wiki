@@ -4,3 +4,4 @@ Because branch merges in git are recorded with a merge commit, they are supposed
 2. Set up your terminal prompt to display git status and stuff like Brandon Keepers.
 3. Set up aliases for common/long commands to save time.
 4. Try `git log --graph --decorate --branches=*` to graph out all commits and show all branches (make this into an alias).
+5. Check out [hub](https://hub.github.com/) for epic ways to use github from the git command line.
