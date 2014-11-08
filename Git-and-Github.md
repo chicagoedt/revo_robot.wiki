@@ -8,5 +8,5 @@
 Because branch merges in git are recorded with a merge commit, they are supposed to be meaningful—for example, to indicate when a feature has been merged to a release branch. However, during a regular daily workflow where several team members sync a single branch often, the timeline gets polluted with unnecessary micro-merges on regular git pull. Rebasing ensures that the commits are always re-applied so that the history stays linear.
 2. Set up your terminal prompt to display git status and stuff like Brandon Keepers.
 3. Set up aliases for common/long commands to save time.
-4. Try `git log --graph --decorate --branches=*` to graph out all commits and show all branches (make this into an alias).
+4. Try `git log --graph --decorate` to graph out all commits and show all branches (make this into an alias).
 5. Check out [hub](https://hub.github.com/) for epic ways to use github from the git command line.
