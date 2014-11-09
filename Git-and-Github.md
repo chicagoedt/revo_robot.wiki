@@ -10,3 +10,4 @@ Because branch merges in git are recorded with a merge commit, they are supposed
 3. Set up aliases for common/long commands to save time.
 4. Try `git log --graph --decorate` to graph out all commits and show all branches (make this into an alias).
 5. Check out [hub](https://hub.github.com/) for epic ways to use github from the git command line.
+6. Use git-completion script so your terminal auto-completes git commands. More tips [here](http://git-scm.com/book/en/v1/Git-Basics-Tips-and-Tricks)
