@@ -6,8 +6,10 @@ To start off, read [this post](http://www.jeffknupp.com/blog/2013/12/09/improve-
 Then, look at how [ROS does testing](http://wiki.ros.org/UnitTesting).
 
 # rospy testing
-This is how ROS + Python do [testing](http://wiki.ros.org/unittest).
+ROS + Python use the module called [unittest](http://wiki.ros.org/unittest) for testing.
+
 # roscpp testing
+ROS + C++ use the module called [gtest](http://wiki.ros.org/gtest) for testing.
 
 # Jenkins server for Continuous Integration
 We will need to set up some sort of server that continuously tests each piece of code that is added. We will most likely use [Jenkins](http://jenkins-ci.org/). We're currently setting one up for EDT. Stay tuned...
