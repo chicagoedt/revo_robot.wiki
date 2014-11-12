@@ -1,6 +1,7 @@
 # Git Learning Resources
 * These really easy [tutorials from Atlassian](https://www.atlassian.com/git/tutorials)
 * Great comprehensive documentation at [git-scm.com](http://git-scm.com/doc), has books, references, and video tutorials.
+* [Git Magic](http://www-cs-students.stanford.edu/~blynn/gitmagic/) explains how git works like it's magic (no need to explain how it works on the inside, just what it does).
  
 
 # Git Tips
