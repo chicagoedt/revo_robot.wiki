@@ -6,6 +6,8 @@ The basic idea is to filter out the grass based on its hue (using HSV color sche
 
 2. Modification of #1 (official name: BackprojectGrass-Hough-Skeletonize). Basically, after filtering the grass out (histogram backprojection), we run a Hough transform, and select all the pixels around those Hough lines (you can dilate the lines themselves and binary AND the original pixels to get these pixels). This should eliminate all the remaining noise that was left out by stupid histogram backprojection. Now we proceed with the rest (check if we have to use blur, either before Hough, after Hough, or not at all)...
 
+3. Backproject, blur, then Gabor filter. Very good results. Only issue: we need backprojection (RGB data) to filter out most of the noise to make Gabor filter useful. Otherwise, it thinks all the grass blades are lines. Check out the Python code I wrote for it (super easy).
+
 # List of line detection steps or tools that could be used as part of a line detection algorithm
 1. [Robust Eigenvalue Analysis](http://www.sciencedirect.com/science/article/pii/S0167865503001880)
 2. Hough Transforms (in many forms)
@@ -14,6 +16,7 @@ The basic idea is to filter out the grass based on its hue (using HSV color sche
 5. RANSAC and other related interpolation(?) methods
 6. Reconstructing a disparity image from pointcloud (to remove pixels from the image which are not on the ground e.g. barrels or sawhorses with white stripes on them)
 7. Edge detection/Canny/Contours
+8. Gabor filter
 
 # Stuff to look into
 TODO
