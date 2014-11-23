@@ -70,3 +70,4 @@ With ROS, you can write nodes in either C++ or Python (and they automatically wo
 * [Kalman Filter StackExchange](http://robotics.stackexchange.com/questions/277/why-do-i-need-a-kalman-filter)
 * [ROS Cheat Sheet](http://u.cs.biu.ac.il/~veredm/89-689/ROScheatsheet.pdf)
 * [5-day Course on ROS](http://fei.edu.br/~murilo/rosfei/ROS_Intro_Day1_handout.pdf) 
+* [Catkin intro](http://jbohren.com/articles/gentle-catkin-intro/)
