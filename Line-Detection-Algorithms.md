@@ -17,6 +17,7 @@ The basic idea is to filter out the grass based on its hue (using HSV color sche
 6. Reconstructing a disparity image from pointcloud (to remove pixels from the image which are not on the ground e.g. barrels or sawhorses with white stripes on them)
 7. Edge detection/Canny/Contours
 8. Gabor filter
+9. Brightest pixel threshold
 
 # Stuff to look into
 TODO
