@@ -1,4 +1,5 @@
 The objective is to detected marked lanes (sprayed white lines) on grass. The major steps are:
+
 1. Filter the image
 2. Identify Lines
 3. Transform the image to a pointcloud
