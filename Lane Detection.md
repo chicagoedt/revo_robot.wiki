@@ -1,3 +1,8 @@
+The objective is to detected marked lanes (sprayed white lines) on grass. The major steps are:
+1. Filter the image
+2. Identify Lines
+3. Transform the image to a pointcloud
+
 This page will contain a list of line detection algorithms (specific step-by-step algorithms for taking camera images and extracting lines from them).
 
 # List of comprehensive (fleshed-out) algorithms to be prototyped and tested
@@ -23,3 +28,4 @@ The basic idea is to filter out the grass based on its hue (using HSV color sche
 
 # Stuff to look into
 * [This guy's thesis](http://scholar.lib.vt.edu/theses/available/etd-05262005-103758/unrestricted/bacha_thesis.pdf)
+* Inverse perspective mapping in OpenCV to transform from image coordinates to world coordinates (not necessary with stereo images because it's already taken care of).
