@@ -19,6 +19,7 @@ The basic idea is to filter out the grass based on its hue (using HSV color sche
 8. Gabor filter
 9. Brightest pixel threshold (per row or column)
 10. Subtraction filter for bright top of image (similar to histogram equalization?)
+11. Look at [Hough transform + clustering](http://www.biblioteca.uma.es/bbldoc/tesisuma/16603667.pdf) in order to get the actual line (instead of the many overlayed but not colinear lines).
 
 # Stuff to look into
 * [This guy's thesis](http://scholar.lib.vt.edu/theses/available/etd-05262005-103758/unrestricted/bacha_thesis.pdf)
