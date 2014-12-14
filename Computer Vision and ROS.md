@@ -10,6 +10,7 @@
 * ROS `Image` messages can be in RAW format (not encoded or compressed), or they can be compressed (in JPEG format mostly), in which case they would be `CompressedImage` ROS message types. In order to take care of all this nonsense compression magic, `image_transport` is used as a hidden layer underneath nodes that use ROS `Image` messages (such as `image_view` or `image_proc`).
 * [`image_transport`](http://wiki.ros.org/image_transport) is the hidden layer underneath nodes that use ROS messages. Essentially, it takes care of publishing all the extra "topics" for the different compression formats (`image_transport` doesn't use ROS topics, but something very similar and transparent for the user).
 * [Notes on Images in ROS](http://www.cse.sc.edu/~jokane/teaching/574/notes-images.pdf)
+* Besides the image_resizer we have, you can also compress/decompress images in rosbags by playing them and recording them at the same time using the different transport (compressed or not). Also, check out [this](https://github.com/ros/rosbag_image_compressor) image_compressor node (this one uses PNG compression).
 
 # Line Detection ROS nodes
 ## image_resizer
