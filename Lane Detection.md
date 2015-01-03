@@ -12,6 +12,7 @@ This page will contain a list of line detection algorithms (specific step-by-ste
 ## Stage 2: Line Detection
 * RANSAC
 * Hough Transform + some form of clustering
+
 ## Stage 3: Transforming to Pointcloud
 * Running two instances of lane detection using stereo, with stereo_image_proc outputting pointcloud.
 * Given a pointcloud before and running lane detection on the recontsructed image, we can choose pixels and get back the pointcloud with which those pixels were reconstructed from.
