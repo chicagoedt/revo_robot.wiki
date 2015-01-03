@@ -6,6 +6,12 @@ The objective is to detected marked lanes (sprayed white lines) on grass. The ma
 
 This page will contain a list of line detection algorithms (specific step-by-step algorithms for taking camera images and extracting lines from them).
 
+# Flowcharts for possible implementations of the three stages
+## Stage 1: Filtering
+![filtering stage flowchart](https://api.genmymodel.com/projects/_zhAv4JMzEeS5h4H2KE1sXg/diagrams/_AVFzIXVjEDKNyMv249e-sg/svg)
+## Stage 2: Line Detection
+## Stage 3: Transforming to Pointcloud
+
 # List of comprehensive (fleshed-out) algorithms to be prototyped and tested
 1. 2014 IGVC line detection (official name: BackprojectGrass-Skeletonize): Refer to the [2014 Design Report](https://www.dropbox.com/s/gggppojoen45e1s/EDT%202014%20IGVC%20Design%20Report.pdf?dl=0).
 The basic idea is to filter out the grass based on its hue (using HSV color scheme) using histogram backprojection (using the training [image here](https://drive.google.com/file/d/0B1Ba5iax8CW8aEYtVWh0Q1Z6NU0/view?usp=sharing)), and then (assuming all that remains is the white lines and some random small noise lines from the grass) run a Gaussian Blur on it, then apply a global threshold based on normalized image brightness (from the ROI only), equalize Histogram, apply adaptive threshold, and then skeletonize it (erode and dilate until only it's only a single pixel thick). These remaining pixels were assumed to be the lines and were sent as a pointcloud.
