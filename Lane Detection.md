@@ -10,6 +10,7 @@ This page will contain a list of line detection algorithms (specific step-by-ste
 ## Stage 1: Filtering
 ![filtering stage flowchart](https://api.genmymodel.com/projects/_zhAv4JMzEeS5h4H2KE1sXg/diagrams/_AVFzIXVjEDKNyMv249e-sg/svg)
 ## Stage 2: Line Detection
+* [Line Segment Detection](http://marcosnietoblog.wordpress.com/2012/04/28/line-segment-detection-opencv-c-source-code/)
 * RANSAC
 * Hough Transform + some form of clustering
 
