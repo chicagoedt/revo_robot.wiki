@@ -29,6 +29,7 @@ The basic idea is to filter out the grass based on its hue (using HSV color sche
 10. Subtraction filter for bright top of image (similar to histogram equalization?)
 11. Look at [Hough transform + clustering](http://www.biblioteca.uma.es/bbldoc/tesisuma/16603667.pdf) in order to get the actual line (instead of the many overlayed but not colinear lines). Also consider just straight up line-segment clustering on Hough results like using [Eigenclustering](http://pdf.aminer.org/000/067/494/grouping_line_segments_using_eigenclustering.pdf).
 12. Adaptive Histogram Equalization (CLAHE), which is only available in OpenCV 3.0.
+13. Since the direction of the lanes doesn't change too drastically, we should look for lanes that are similar in slope to current ones. Based on current slope of the lanes, set the direction of the kernels when filtering (like in Gabor) to be similar.
 
 # Stuff to look into
 * [This guy's thesis](http://scholar.lib.vt.edu/theses/available/etd-05262005-103758/unrestricted/bacha_thesis.pdf)
