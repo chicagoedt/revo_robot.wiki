@@ -14,6 +14,8 @@ The basic idea is to filter out the grass based on its hue (using HSV color sche
 
 3. Backproject, blur, then Gabor filter. Very good results. Only issue: we can't use backprojection (because we don't have RGB data on our new camera) to filter out most of the noise to make Gabor filter useful. Otherwise, it thinks all the grass blades are lines. Check out the Python code I wrote for it (super easy).
 
+4. Some sort of contrast/brightness control if the hardware (camera) supports it.
+
 # List of line detection steps or tools that could be used as part of a line detection algorithm
 1. [Robust Eigenvalue Analysis](http://www.sciencedirect.com/science/article/pii/S0167865503001880)
 2. Hough Transforms (in many forms)
