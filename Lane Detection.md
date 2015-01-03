@@ -10,7 +10,13 @@ This page will contain a list of line detection algorithms (specific step-by-ste
 ## Stage 1: Filtering
 ![filtering stage flowchart](https://api.genmymodel.com/projects/_zhAv4JMzEeS5h4H2KE1sXg/diagrams/_AVFzIXVjEDKNyMv249e-sg/svg)
 ## Stage 2: Line Detection
+* RANSAC
+* Hough Transform + some form of clustering
 ## Stage 3: Transforming to Pointcloud
+* Running two instances of lane detection using stereo, with stereo_image_proc outputting pointcloud.
+* Given a pointcloud before and running lane detection on the recontsructed image, we can choose pixels and get back the pointcloud with which those pixels were reconstructed from.
+* Just perform an (inverse-perspective mapping)[http://marcosnietoblog.wordpress.com/2014/02/22/source-code-inverse-perspective-mapping-c-opencv/] (basically converting from pixel space to real-world space).
+
 
 # List of comprehensive (fleshed-out) algorithms to be prototyped and tested
 1. 2014 IGVC line detection (official name: BackprojectGrass-Skeletonize): Refer to the [2014 Design Report](https://www.dropbox.com/s/gggppojoen45e1s/EDT%202014%20IGVC%20Design%20Report.pdf?dl=0).
