@@ -25,7 +25,7 @@ The basic idea is to filter out the grass based on its hue (using HSV color sche
 6. Reconstructing a disparity image from pointcloud (to remove pixels from the image which are not on the ground e.g. barrels or sawhorses with white stripes on them)
 7. Edge detection/Canny/Contours
 8. Gabor filter
-9. Brightest pixel threshold (per row or column)
+9. Dynamic-Directional Brightest pixel threshold (per row or column)
 10. Subtraction filter for bright top of image (similar to histogram equalization?)
 11. Look at [Hough transform + clustering](http://www.biblioteca.uma.es/bbldoc/tesisuma/16603667.pdf) in order to get the actual line (instead of the many overlayed but not colinear lines). Also consider just straight up line-segment clustering on Hough results like using [Eigenclustering](http://pdf.aminer.org/000/067/494/grouping_line_segments_using_eigenclustering.pdf).
 12. Adaptive Histogram Equalization (CLAHE), which is only available in OpenCV 3.0.
