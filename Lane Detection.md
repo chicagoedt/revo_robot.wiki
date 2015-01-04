@@ -40,7 +40,7 @@ The basic idea is to filter out the grass based on its hue (using HSV color sche
 6. Reconstructing a disparity image from pointcloud (to remove pixels from the image which are not on the ground e.g. barrels or sawhorses with white stripes on them)
 7. Edge detection/Canny/Contours
 8. Gabor filter
-9. Dynamic-Directional Brightest pixel threshold (per row or column)
+9. Dynamic/Directional Brightest pixel threshold (per row or column). Here's how Brightest pixel threshold normally works: for every row of pixels in the image, you find the brightest pixel and zero out all other pixels (like a binary threshold). Do that for every row. This works great but only if the lanes are vertical in the image. So my idea is to change the direction at which you take brightest pixel (instead of looking at every row, you could look at every column, or look diagonally). I will try doing all 3 at the same time (row, column, diagonal) and use the three images to find lines (maybe average the lines or take the best one or merge the images).
 10. Subtraction filter for bright top of image (similar to histogram equalization?)
 11. Look at [Hough transform + clustering](http://www.biblioteca.uma.es/bbldoc/tesisuma/16603667.pdf) in order to get the actual line (instead of the many overlayed but not colinear lines). Also consider just straight up line-segment clustering on Hough results like using [Eigenclustering](http://pdf.aminer.org/000/067/494/grouping_line_segments_using_eigenclustering.pdf).
 12. Adaptive Histogram Equalization (CLAHE), which is only available in OpenCV 3.0.
