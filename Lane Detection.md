@@ -10,9 +10,10 @@ This page will contain a list of line detection algorithms (specific step-by-ste
 ## Stage 1: Filtering
 ![filtering stage flowchart](https://api.genmymodel.com/projects/_zhAv4JMzEeS5h4H2KE1sXg/diagrams/_AVFzIXVjEDKNyMv249e-sg/svg)
 ## Stage 2: Line Detection
-* [Line Segment Detection](http://marcosnietoblog.wordpress.com/2012/04/28/line-segment-detection-opencv-c-source-code/)
-* RANSAC
-* Hough Transform + some form of clustering
+* [Line Segment Detection](http://marcosnietoblog.wordpress.com/2012/04/28/line-segment-detection-opencv-c-source-code/). Result: doesn't work well with the broken-up lines we get. Results in sporadic short lines (not full long lines like in Hough).
+* RANSAC (not implemented yet, check [here](https://github.com/canderegg/cfg_obj/pull/1) occasionally to see if the package is fixed).
+* Hough Transform + some form of clustering. Currently hough is implemented in its own node, but the results are multiple lines on top of each other. We can either cluster them (average each bundle of lines into one proper line) or just dilate the lines and use those as pixels and send them out to costmap).
+* OpenCV's fitLine. Implemented into its own node. Outliers drastically reduce accuracy, no way this will work unless we use some sort of clustering method to remove outliers or something.
 
 ## Stage 3: Transforming to Pointcloud
 * Running two instances of lane detection using stereo, with stereo_image_proc outputting pointcloud.
