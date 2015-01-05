@@ -52,3 +52,8 @@ The basic idea is to filter out the grass based on its hue (using HSV color sche
 # Stuff to look into
 * [This guy's thesis](http://scholar.lib.vt.edu/theses/available/etd-05262005-103758/unrestricted/bacha_thesis.pdf)
 * Inverse perspective mapping in OpenCV to transform from image coordinates to world coordinates (not necessary with stereo images because it's already taken care of).
+
+# TODOs
+* Improve backprojection training (write a node that reads a bag, and saves the normalized histogram into a csv which is later read when backprojection training is performed).
+* Look into clustering.
+* Look into ml/statistical-learning methods for lane detection
