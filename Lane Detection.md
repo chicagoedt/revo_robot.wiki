@@ -46,7 +46,7 @@ The basic idea is to filter out the grass based on its hue (using HSV color sche
 12. Adaptive Histogram Equalization (CLAHE), which is only available in OpenCV 3.0.
 13. Since the direction of the lanes doesn't change too drastically, we should look for lanes that are similar in slope to current ones. Based on current slope of the lanes, set the direction of the kernels when filtering (like in Gabor) to be similar.
 14. Applying histogram equalization AFTER initial thresholding (such as with backprojection) will spread the values around so a second thresholding stage will be less sensitive. **Maybe not, apparently. It seems that equalizing the histogram after backprojection might lead to making the bright lines a bit faded**
-
+15. In order to solve the problem of lineFit not working for multiple lines, we can use clustering (think PCA) to cluster lines into separate clusters. This could even work great to remove noise (by only grabbing largest 1 or 2 clusters and throwing away small ones)
 
 # Stuff to look into
 * [This guy's thesis](http://scholar.lib.vt.edu/theses/available/etd-05262005-103758/unrestricted/bacha_thesis.pdf)
