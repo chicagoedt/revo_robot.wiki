@@ -12,3 +12,10 @@ Because branch merges in git are recorded with a merge commit, they are supposed
 4. Try `git log --graph --decorate --branches=*` to graph out all commits and show all branches (make this into an alias).
 5. Check out [hub](https://hub.github.com/) for epic ways to use github from the git command line.
 6. Use git-completion script so your terminal auto-completes git commands. More tips [here](http://git-scm.com/book/en/v1/Git-Basics-Tips-and-Tricks)
+
+# How to synchronize your fork with upstream (main IGVC repo)
+1. Assuming you already have a fork of the main repo (we'll call it "upstream") on GitHub, go to your repo directory in Terminal (just `cd /my/repo/directory/`, try `git status` just to check that you're in the correct directory and all's well).
+2. Add a new "remote" (fancy word for the URL to a git repo you would like to pull/push from. In fact, you already have a remote by default named "origin", which points to your fork on the repo). We'll add a new remote called "upstream". Just type this `git remote add upstream https://github.com/chicagoedt/Software_IGVC.git`
+3. Now fetch from upstream (get the new commits that have been pushed there since you last forked/fetched). The command is `git fetch upstream development` (notice we're using development branch; change it if necessary in other situations).
+4. Make sure you're on development branch using `git checkout development`. Now merge the new changes from upstream's development branch into your local development branch using `git merge upstream/development`.
+5. If you have any conflicts, then use `git status` to check which files have conflicts, and edit those files to look like you want them (usually you'd just remove changes you didn't want). Now you can commit and push as normal.
