@@ -14,6 +14,7 @@ This page will contain a list of line detection algorithms (specific step-by-ste
 * RANSAC (not implemented yet, check [here](https://github.com/canderegg/cfg_obj/pull/1) occasionally to see if the package is fixed).
 * Hough Transform + some form of clustering. Currently hough is implemented in its own node, but the results are multiple lines on top of each other. We can either cluster them (average each bundle of lines into one proper line) or just dilate the lines and use those as pixels and send them out to costmap).
 * OpenCV's fitLine. Implemented into its own node. Outliers drastically reduce accuracy, no way this will work unless we use some sort of clustering method to remove outliers or something.
+* Why not use Blob detection to rule out noise? We look at the two most well-connected blobs of pixels and filter everything else out (anything that's not a big enough blob is ruled out)
 
 ## Stage 3: Transforming to Pointcloud
 * Running two instances of lane detection using stereo, with stereo_image_proc outputting pointcloud.
