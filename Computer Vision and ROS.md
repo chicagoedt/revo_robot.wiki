@@ -14,7 +14,7 @@
 
 # Cameras and Lenses
 * Check out [Pointgrey](http://www.ptgrey.com/camera-selector) and their cameras.
-* We'll also need lenses (usually C-mount or CS-mount). [This](http://www.thorlabs.de/newgrouppage9.cfm?objectgroup_id=1822) website looks decent enough and provides tons of information. The stuff you need to look out for: the lens focal length and the camera image sensor size determine the field of view you get. Also watch out for aperture size and vignetting.
+* We'll also need lenses (usually C-mount or CS-mount). [This](http://www.thorlabs.de/newgrouppage9.cfm?objectgroup_id=1822) website looks decent enough and provides tons of information. The stuff you need to look out for: the lens focal length and the camera image sensor size determine the field of view you get. Also watch out for aperture size and vignetting. Read about this on [Wikipedia](https://en.wikipedia.org/wiki/Angle_of_view).
 * Don't worry too much about lens mount types because there's adapters out there.
 
 # General Overview
