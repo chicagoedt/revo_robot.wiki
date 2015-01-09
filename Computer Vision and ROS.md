@@ -24,6 +24,7 @@
 
 * Don't worry too much about lens mount types because there's adapters out there. Usually C-mount or CS-mount are what we'll need.
 * [List of image sensor dimensions](https://en.wikipedia.org/wiki/Image_sensor_format#Table_of_sensor_formats_and_sizes).
+* Possibly use DSLR cameras: use [Python scripts](http://magiclantern.wikia.com/wiki/Remote_control_with_PTP_and_Python) to remote control cameras.
 
 # General Overview
 **ignore this section for now**
