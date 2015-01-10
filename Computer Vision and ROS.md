@@ -18,7 +18,7 @@
     * [Axis](http://www.axis.com/products/cam_acc/addon/lenses/cs_lenses/index.htm)
     * [Edmund Optics](http://www.edmundoptics.com/)
     * [Thor Labs](http://www.thorlabs.de/navigation.cfm?guide_id=2025)
-* The stuff you need to look out for: the lens focal length and the camera image sensor size determine the field of view you get. Also watch out for aperture size and vignetting. Read about this on [Wikipedia](https://en.wikipedia.org/wiki/Angle_of_view). Check out this equation
+* The stuff you need to look out for: the lens focal length and the camera image sensor size determine the field of view you get. Also watch out for aperture size and vignetting. * How to calculate [Angle of view](https://en.wikipedia.org/wiki/Angle_of_view): First find the image sensor dimensions (check link below). Then find the lens focal length. Plug them into this equation:
 
 ![angle of view](https://upload.wikimedia.org/math/c/9/6/c9652413291248e3eb7413571cadb79c.png)
 
