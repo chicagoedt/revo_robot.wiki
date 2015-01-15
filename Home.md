@@ -3,7 +3,7 @@
 
 #TASKS
 
- * **Line-Detection** 
+ * **Lane-Detection** 
  * **Flag-Detection**
  * **Navigation**
  * **JAUS**
