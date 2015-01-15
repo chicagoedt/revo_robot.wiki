@@ -1,17 +1,20 @@
 # ROS/Images/OpenCV
 ### Useful links 
-* [`image_pipeline`](http://wiki.ros.org/image_pipeline) is the stack for dealing with ROS Image messages. _The packages below_ are part of `image_pipeline`:
+* [_**`image_pipeline`**_](http://wiki.ros.org/image_pipeline) is the stack for dealing with ROS Image messages. _The packages below_ are part of `image_pipeline`:
   1. [`image_view`](http://wiki.ros.org/image_view) 
       * Package used to view ROS Image messages.
   2. [`image_proc`](http://wiki.ros.org/image_proc?distro=indigo) 
       * Package used to process images (often takes input from camera driver or rosbag) and undistorts it. See [stereo_image_proc](http://wiki.ros.org/stereo_image_proc) for the stereo equivalent.
   3. [`camera_calibration`](http://wiki.ros.org/camera_calibration?distro=indigo) 
       * Package used to calibrate the camera (to get intrinsic parameters).
-      * After calibrating the camera, you basically save the intrinsic parameters to a YAML file that is read by the camera driver or `image_proc`, which then sends it as CameraInfo messages.
+      * After calibrating the camera, the camera node (i.e. `usb_cam`) will take care of publishing the calibration information for that camera on the `/camera_info` topic along with the raw image topic.
     * [Intrinsic camera parameters](http://en.wikipedia.org/wiki/Camera_resectioning#Intrinsic_parameters) are those that are independent of the camera position or orientation. They are essentially focal length and the distortion coefficients.
     * [Extrinsic camera parameters](http://en.wikipedia.org/wiki/Camera_resectioning#Extrinsic_parameters) are those that describe the "coordinate system transformations from 3D world coordinates to 3D camera coordinates." In other words, how to turn the pixels in an image to points in 3D space.
-* ROS `Image` messages can be in RAW format (not encoded or compressed), or they can be compressed (in JPEG format mostly), in which case they would be `CompressedImage` ROS message types. In order to take care of all this nonsense compression magic, `image_transport` is used as a hidden layer underneath nodes that use ROS `Image` messages (such as `image_view` or `image_proc`).
+
+
 * [`image_transport`](http://wiki.ros.org/image_transport) is the hidden layer underneath nodes that use ROS messages. Essentially, it takes care of publishing all the extra "topics" for the different compression formats (`image_transport` doesn't use ROS topics, but something very similar and transparent for the user).
+     * ROS `Image` messages can be in RAW format (not encoded or compressed), or they can be compressed (in JPEG format mostly), in which case they would be `CompressedImage` ROS message types. In order to take care of all this nonsense compression magic, `image_transport` is used as a hidden layer underneath nodes that use ROS `Image` messages (such as `image_view` or `image_proc`).
+
 * [Notes on Images in ROS](http://www.cse.sc.edu/~jokane/teaching/574/notes-images.pdf)
 * Besides the image_resizer we have, you can also compress/decompress images in rosbags by playing them and recording them at the same time using the different transport (compressed or not). Also, check out [this](https://github.com/ros/rosbag_image_compressor) image_compressor node (this one uses PNG compression).
 
