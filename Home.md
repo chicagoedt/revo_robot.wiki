@@ -9,23 +9,6 @@
  * **JAUS**
 
 
-
-
-##Fence-Hole-Detection
-This is something that i think we can implement, and it can definitely save us time. When we are searching for a hole through the middle fences, we will not be searching for white lines. This decision of when to turn off the line detection and do Fence Hole Detection will be determined by the state machine which i will talk about later. By ‘turning off’ or suppressing line detection from performing calculations, this will allow us to use the same amount of CPU usage when looking for the fences. However, this might not work (the suppressing line detection, incase we get close to the outside border when trying to detect the hole in the fence. Need to think about this more.
-
-* Edge Detection, the fences will be the same height across the middle (+- 5cm)
-
-* Just a idea: Create a rectangle using opencv, and whenever there is a break in the rectangle, list the area and a probable hole.
-
-
-##JAUS
-Let take what was made during DEIMOS, and try to fix it up, since i heard it did a more or less decent job. 
-
-* Wrap ROS around it to publish a cmd_vel topic 
-
-
-
 # How to Use Scipio
 ## ROS
 * Install ROS [Hydro](http://wiki.ros.org/hydro/Installation). We are currently porting over to Indigo, only thing that is keeping us from being completely on Indigo is some Gazebo ROS plugins. Should be 100% ported by November.
