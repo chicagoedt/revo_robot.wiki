@@ -58,3 +58,14 @@ The basic idea is to filter out the grass based on its hue (using HSV color sche
 * Improve backprojection training (write a node that reads a bag, and saves the normalized histogram into a csv which is later read when backprojection training is performed).
 * Look into clustering.
 * Look into ml/statistical-learning methods for lane detection
+* Determine whether monochrome (black and white) images are sufficient enough to perform line detection algorithms
+
+* If they are not, use build on Basheer’s code from last year
+
+* Research how to implement a RANSAC algorithm (create a “line of best fit” through the points we come up with)
+
+* Point Cloud Ground Plane Extraction (we don’t want the point clouds of the ground, just the barrels)
+
+* Filter out grass of image
+
+* Good place to start http://en.wikipedia.org/wiki/Edge_detection#See_also
