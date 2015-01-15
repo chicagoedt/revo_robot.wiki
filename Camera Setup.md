@@ -15,6 +15,9 @@
 ## Obviously, you have to have the DUO mini-lx camera connected through USB.
 1. Don't break it. Seriously, Krystian will **kill** you! In general, you should never have access to it without Krystian's direct supervision.
 
+# How to setup multiple ethernet cameras
+* do [this](http://www.ptgrey.com/KB/10351)
+
 # How to get the stereo camera ([Bumblebee2](http://www.ptgrey.com/bumblebee2-stereo-vison-03-mp-color-firewire-1394a-38mm-sony-icx424-camera)) up and running in ROS
 ## Plug 'er in
 1. Plug the FireWire (IEEE1394) cable in. Note: the laptop FireWire port doesn't supply power. Refer to the next step.
