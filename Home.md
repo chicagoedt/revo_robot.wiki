@@ -3,8 +3,10 @@
 
 #TASKS
 
-##Line-Detection 
-The major things we need to get done: 
+ * **Line-Detection** 
+ * **Flag-Detection**
+ * **Navigation**
+ * **JAUS**
 
 
 
