@@ -10,14 +10,6 @@
 
 
 
-##Flag-Detection
-Yes i am planning that we get this far this year, so we will need to detect the blue or red flags at the very end of the run, in order to go into the correct final lane. If you don’t know what I’m talking about, go to igvc’s website and they have a section about it in the rules pdf.
-
-* Feature Detection (Region of interest that contains blue or red colors)
-
-* Create a fake object in the lane we do not want to go through
-
-* Give a local navigation goal to go through the flags
 
 ##Fence-Hole-Detection
 This is something that i think we can implement, and it can definitely save us time. When we are searching for a hole through the middle fences, we will not be searching for white lines. This decision of when to turn off the line detection and do Fence Hole Detection will be determined by the state machine which i will talk about later. By ‘turning off’ or suppressing line detection from performing calculations, this will allow us to use the same amount of CPU usage when looking for the fences. However, this might not work (the suppressing line detection, incase we get close to the outside border when trying to detect the hole in the fence. Need to think about this more.
