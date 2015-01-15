@@ -24,9 +24,17 @@
     * [Axis](http://www.axis.com/products/cam_acc/addon/lenses/cs_lenses/index.htm)
     * [Edmund Optics](http://www.edmundoptics.com/)
     * [Thor Labs](http://www.thorlabs.de/navigation.cfm?guide_id=2025)
-* The stuff you need to look out for: the lens focal length and the camera image sensor size determine the field of view you get. Also watch out for aperture size and vignetting. * How to calculate [Angle of view](https://en.wikipedia.org/wiki/Angle_of_view): First find the image sensor dimensions (check link below). Then find the lens focal length. Plug them into this equation:
 
-![angle of view](https://upload.wikimedia.org/math/c/9/6/c9652413291248e3eb7413571cadb79c.png)
+* What to lookout for: 
+    * The lens `focal length` and the camera `image sensor` size determine the `field of view` you get. 
+    * Also watch out for `aperture size` and `vignetting`. 
+
+* How to calculate [Angle of view](https://en.wikipedia.org/wiki/Angle_of_view): 
+    * First find the image sensor dimensions (check link below). 
+    * Then find the lens focal length. 
+    * Then plug them into this equation:
+
+      ![angle of view](https://upload.wikimedia.org/math/c/9/6/c9652413291248e3eb7413571cadb79c.png)
 
 * Don't worry too much about lens mount types because there's adapters out there. Usually C-mount or CS-mount are what we'll need.
 * [List of image sensor dimensions](https://en.wikipedia.org/wiki/Image_sensor_format#Table_of_sensor_formats_and_sizes).
