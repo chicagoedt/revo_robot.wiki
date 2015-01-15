@@ -40,7 +40,7 @@
 * [List of image sensor dimensions](https://en.wikipedia.org/wiki/Image_sensor_format#Table_of_sensor_formats_and_sizes).
 * Possibly use DSLR cameras: use [Python scripts](http://magiclantern.wikia.com/wiki/Remote_control_with_PTP_and_Python) to remote control cameras.
 * [Global vs Rolling shutter](http://www.ptgrey.com/KB/10028)
-* [CCD vs CMOS](http://en.wikipedia.org/wiki/Image_sensor#CCD_vs_CMOS) sensor types
+* [CCD vs CMOS](http://electronics.howstuffworks.com/cameras-photography/digital/question362.htm) sensor types
 
 # General Overview
 **ignore this section for now**
