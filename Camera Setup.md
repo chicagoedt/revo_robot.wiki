@@ -15,7 +15,7 @@
 ## Obviously, you have to have the DUO mini-lx camera connected through USB.
 1. Don't break it. Seriously, Krystian will **kill** you! In general, you should never have access to it without Krystian's direct supervision.
 
-# How to get the stereo camera (Bumblebee2) up and running in ROS
+# How to get the stereo camera ([Bumblebee2](http://www.ptgrey.com/bumblebee2-stereo-vison-03-mp-color-firewire-1394a-38mm-sony-icx424-camera)) up and running in ROS
 ## Plug 'er in
 1. Plug the FireWire (IEEE1394) cable in. Note: the laptop FireWire port doesn't supply power. Refer to the next step.
 2. Connect the power pins on the Bumblebee connector (VCC is pin 11 and GND is pin 10) to a decent power supply. Give her a voltage around 14-15V and **make sure you limit the current to 1A.** Check the [manual](http://www.ptgrey.com/support/downloads/documents/Bumblebee2%20Getting%20Started%20Manual.pdf) for more.
@@ -31,7 +31,7 @@
 ## How to calibrate the Bumblebee2 (intrinsic parameters)
 TODO
 
-# How to get the USB monoscopic camera up and running in ROS
+# How to get a generic USB monoscopic camera up and running in ROS
 1. Plug USB cable in (this is important and cause of 80% of our WTF moments)
 2. Start up the `usb_cam` ROS node (USB camera driver). You can just use launch files (look in the launch folder inside the `line_detection` package).
 3. Make sure the `image_proc` node is running. It's just a node that takes in your raw image data (from `usb_cam`) and removes distortion. It publishes `image_rect_color`, which is probably what you want to use. You can find that in the launch files mentioned above.
