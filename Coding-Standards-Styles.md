@@ -1,6 +1,20 @@
 # ROS Standards (REP)
 
-There is way to many to list, so I will just attach the link for [ROS REPs](http://www.ros.org/reps/rep-0000.html). You can use this as a reference, but we strictly go by these standards, to avoid later confusion (i.e Right or Left handed axis)
+There are way too many to list, so I will just attach the link for [ROS REPs](http://www.ros.org/reps/rep-0000.html). You can use this as a reference, but we strictly go by these standards, to avoid later confusion (i.e Right or Left handed axis)
+
+# Tips on the art of coding
+These tips are a summary of [this ACM article on the art of coding](https://d1b10bmlvqabco.cloudfront.net/attach/hkahbp2tblo2h5/gri6pulkfq5/hktvr01gyqd5/artInTheScience.pdf):
+* Vertical alignment to show symmetry and tabular structure.
+* Naming Conventions
+	* Functions that modify their arguments should use verb names.
+	* Functions that return values should use noun names.
+	* Class names should use collective noun names.
+	* Booleans should use adjective names.
+	* Try to make names pronouncable
+	* Think about how someone reading your code has to infer the concept based on the name (while the person writing the code makes the name based on the concept).
+* Rely on context to simplify code. That means shorten names of frequently used variables (so they don't obscure the code), and lengthen names of rarely used variables.
+* Use white-space to show structure (kind of like sections and paragraphs in a book or paper)
+* Focus on writing clear code, not on writing comments. If you write clear enough code, you won't need too many comments.
 
 # C++
 
@@ -41,4 +55,3 @@ Please include a license statement at the beginning of every source code file. C
 * Indent each block using 2 spaces (don't use tab character).
 * Braces go on their own lines.
 * Use unsigned int instead of uint for portability. 
-
