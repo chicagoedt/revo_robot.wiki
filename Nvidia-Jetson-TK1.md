@@ -11,6 +11,16 @@
 
 ### Turn off USB autosuspend 
 
-`sudo su` -- become root user
+1. `sudo su` -- become root user
+2. `echo -1 > /sys/module/usbcore/parameters/autosuspend` -- (put this line in `/etc/rc.local` to do this on boot) 
 
-`echo -1 > /sys/module/usbcore/parameters/autosuspend` -- (put this line in `/etc/rc.local` to do this on boot) 
+### Set CPU to High-Performance
+
+As of L4T r21.2.x, only 1 CPU is is running by default (power saving feature). You need to make sure that all 4 cores are running, and set them at their highest frequencies.
+
+1. Open `/etc/rc.local` 
+2. Set all CPU's online EXCEPT CPU0 because it is already on by DEFAULT.
+   1. `echo 0 > /sys/devices/system/cpu/cpuquiet/tegra_cpuquiet/enable`
+   2. `echo 1 > /sys/devices/system/cpu/cpu1/online`
+   3. `echo 1 > /sys/devices/system/cpu/cpu2/online`
+   4. `echo 1 > /sys/devices/system/cpu/cpu3/online`
