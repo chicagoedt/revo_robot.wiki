@@ -46,7 +46,7 @@
 # General Overview
 **ignore this section for now**
 
-## First Approach
+### First Approach
 * Stereo camera driver node publishes raw image topics.
 * stereo_image_proc subscribes to these images and publishes a pointcloud of everything.
 * Some node listens to pointcloud and separates ground points and above-ground points.
@@ -54,7 +54,7 @@
 * The above-ground points are thrown into costmap as barrels and obstacles.
 ![diagram of first method](https://copy.com/WfK0Uam84Ja4)
 
-## Second Approach
+### Second Approach
 * Stereo camera driver node publishes raw image topics. 
 * line_detection subscribes to raw image and publishes image with only lines. stereo_image_proc1 then subscribes to the line images and publishes line pointcloud to costmap (line layer).
 * in parallel, stereo_image_proc2 **also** subscribes to raw images and publishes pointcloud of everything. A ground_chopper node subscribes to this pointcloud and chops off ground (publishes above ground pointcloud to costmap obstacle layer)
