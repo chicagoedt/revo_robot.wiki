@@ -20,7 +20,10 @@ As of L4T r21.2.x, only 1 CPU is is running by default (power saving feature). Y
 
 1. Open `/etc/rc.local` 
 2. Set all CPU's online EXCEPT CPU0 because it is already on by DEFAULT.
-   1. `echo 0 > /sys/devices/system/cpu/cpuquiet/tegra_cpuquiet/enable`
-   2. `echo 1 > /sys/devices/system/cpu/cpu1/online`
-   3. `echo 1 > /sys/devices/system/cpu/cpu2/online`
-   4. `echo 1 > /sys/devices/system/cpu/cpu3/online`
+    1. `echo 0 > /sys/devices/system/cpu/cpuquiet/tegra_cpuquiet/enable`
+    2. `echo 1 > /sys/devices/system/cpu/cpu1/online`
+    3. `echo 1 > /sys/devices/system/cpu/cpu2/online`
+    4. `echo 1 > /sys/devices/system/cpu/cpu3/online`
+    5. `echo performance > /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor`
+
+Refer to [Jetson Performance](http://elinux.org/Jetson/Performance)
