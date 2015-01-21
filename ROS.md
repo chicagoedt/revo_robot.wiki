@@ -12,17 +12,17 @@
 
 Here are instructions for beginners:
 
-* Install [Ubuntu 12.04](http://howtoubuntu.org/how-to-install-ubuntu-12-04-precise-pangolin) on your laptop (you may use a virtual machine if you really want to). Get familiar with using the Bash terminal (a quick search for Bash tutorial brings up [this](http://cli.learncodethehardway.org/book/)). I recommend you go over this if you're not comfortable with using the terminal.
-* Install ROS Hydro (not Indigo for now) by following instructions [here](http://wiki.ros.org/hydro/Installation/Ubuntu).
+* Install Ubuntu 14.04 on your laptop (you may use a virtual machine if you really want to). Get familiar with using the Bash terminal (a quick search for Bash tutorial brings up [this](http://cli.learncodethehardway.org/book/)). I recommend you go over this if you're not comfortable with using the terminal.
+* Install ROS Indigo by following instructions [here](http://wiki.ros.org/Indigo/Installation/Ubuntu).
 * Go over [these tutorials](http://wiki.ros.org/ROS/Tutorials) in this order: #1, #2, #3, #4, #5, #7, #9, #11, #13, #15, #16, and then the rest. 
 
 # How to set up a ROS system
 
 What you need to do:
 
-* Install any ROS distro you want (hydro preferred).
+* Install ROS Indigo (The distribution (distro) we use).
 * Clone the [repo](https://github.com/chicagoedt/Software_IGVC) on your machine (to get a local copy).
-* Source the setup.bash file for your particular ROS installation (usually in /opt/ros/<ros-distro-you-want-to-use>/setup.sh).
+* Source the setup.bash file for your particular ROS installation (usually in /opt/ros/<ros-distro>/setup.sh).
 * Now you can go into the catkin workspace folder of your repo (usually catkin_ws), then run catkin_make to build the packages (will be stored in build and devel folders).
 * Source the the setup.sh file in your devel folder in order to access the packages in the repo (assuming you built them by running catkin_make).
 * Now you can run your packages and do stuff to them. 
