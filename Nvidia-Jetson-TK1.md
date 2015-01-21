@@ -27,3 +27,7 @@ As of L4T r21.2.x, only 1 CPU is is running by default (power saving feature). Y
     5. `echo performance > /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor`
 
 Refer to [Jetson Performance](http://elinux.org/Jetson/Performance)
+
+## Useful links
+
+http://devblogs.nvidia.com/parallelforall/low-power-sensing-autonomy-nvidia-jetson-tk1/
