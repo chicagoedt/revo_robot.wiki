@@ -25,7 +25,7 @@
     * [Edmund Optics](http://www.edmundoptics.com/)
     * [Thor Labs](http://www.thorlabs.de/navigation.cfm?guide_id=2025)
 
-* Read all this about [lenses](http://www.ptgrey.com/KB/10694).
+* Read all this about [lenses](http://www.ptgrey.com/KB/10694) and [here also](http://www.wikihow.com/Choose-a-Lens-Aperture-%28F-Stop%29).
 * What to lookout for: 
     * The lens `focal length` and the camera `image sensor` size determine the `field of view` you get. 
     * Also watch out for `aperture size` and `vignetting`. 
