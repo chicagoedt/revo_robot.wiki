@@ -42,7 +42,7 @@
 * Possibly use DSLR cameras: use [Python scripts](http://magiclantern.wikia.com/wiki/Remote_control_with_PTP_and_Python) to remote control cameras.
 * [Global vs Rolling shutter](http://www.ptgrey.com/KB/10028)
 * [CCD vs CMOS](http://electronics.howstuffworks.com/cameras-photography/digital/question362.htm) sensor types
-* [Iris features](http://www.axis.com/products/video/camera/about_cameras/iris.htm) (basically controllable aperture)
+* [Iris features](http://www.axis.com/products/video/camera/about_cameras/iris.htm) (basically controllable aperture. Auto-iris works best for changing lighting conditions but might suffer diffraction lens flare artifacts under bright light)
 
 # General Overview
 **ignore this section for now**
