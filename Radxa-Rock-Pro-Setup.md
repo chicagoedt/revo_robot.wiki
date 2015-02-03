@@ -151,3 +151,10 @@ In the right top corner selected SD Card you inserted. You should see two partit
 2. Linux
 
 By selecting Linux partition you can not resize it to be as small as possible. Make sure you leave some free space else you might have problem booting when restoring Master Image to other SD Cards. Also Make sure when writing Master Image to final SD Card you will need to use GParted and this time resize Linux partition to Maximum size by dragging the slider. Free space will be determined by your SD Card size.
+
+# Post-Setup (ROS Install)
+
+1. `sudo apt-get install language-pack-en-base` This will install your locale information
+2. Go to [http://wiki.ros.org/indigo/Installation/UbuntuARM](http://wiki.ros.org/indigo/Installation/UbuntuARM)
+3. Follow their instructions
+4. Make sure you change the /etc/lsb-release to Ubuntu instead of Linaro before you try installing ros-indigo-navigation
