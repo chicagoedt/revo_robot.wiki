@@ -18,7 +18,7 @@ From the terminal,
 
 Add the following lines to the end of your .bashrc file. 
 
-`#export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:'./lib'`
+<strike>`#export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:'./lib'`</strike>
 
 `export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:.`
 
@@ -59,13 +59,15 @@ Add 'rt' to the following line in the Sconstruct file (line 39)
 
         env.Program('./bin/PingComponent_120', sources, LIBS=['PingServerService', 'PingClientService', 'Common', 'rt'])
 
-Also add '-lrt' to this part of the code, (line 34)
+<strike>Also add '-lrt' to this part of the code, (line 34)</strike>
+
+Remove '-lrt' from this part of the code, (line 34)
 
         elif os.name == 'posix':
 
-        env.Append( LINKFLAGS = ['-lpthread', '-lrt'] )
+        env.Append( LINKFLAGS = ['-lpthread'] ) 
 
-	env.Append( CPPFLAGS = ['-g', '-Wno-write-strings'])
+        env.Append( CPPFLAGS = ['-g', '-Wno-write-strings'])
 
         Export('env')
 
