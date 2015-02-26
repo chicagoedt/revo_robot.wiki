@@ -20,8 +20,10 @@
 
 ## Going from Image coordinates (pixels) to World coordinates (x,y,z relative to camera)
 There's two approaches I can think of:
-1- [This answer here](http://stackoverflow.com/questions/22389896/finding-the-real-world-coordinates-of-an-image-point). The main idea is that given an intrinsic camera matrix (obtained from calibration), we can multiply the inverse intrinsic matrix by the pixel coordinates to get a normalized x,y,z coordinate (think of this as the 3d Ray coming out from the center of the camera), which we will intersect with the ground plane (fixed known height). We can then solve for actual x and y coordinates.
-2- Using a library (image_geometry) function called [projectPixelTo3dRay(uv)](http://docs.ros.org/api/image_geometry/html/python/#image_geometry.PinholeCameraModel.projectPixelTo3dRay), which will give us that 3D ray. Then we intersect it with our ground plane.
+
+1. [This answer here](http://stackoverflow.com/questions/22389896/finding-the-real-world-coordinates-of-an-image-point). The main idea is that given an intrinsic camera matrix (obtained from calibration), we can multiply the inverse intrinsic matrix by the pixel coordinates to get a normalized x,y,z coordinate (think of this as the 3d Ray coming out from the center of the camera), which we will intersect with the ground plane (fixed known height). We can then solve for actual x and y coordinates.
+
+2. Using a library (image_geometry) function called [projectPixelTo3dRay(uv)](http://docs.ros.org/api/image_geometry/html/python/#image_geometry.PinholeCameraModel.projectPixelTo3dRay), which will give us that 3D ray. Then we intersect it with our ground plane.
 
 # Cameras and Lenses
 * List of companies: 
