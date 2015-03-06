@@ -6,6 +6,7 @@
 3. Copy the file `DUOLib.h` into `/usr/local/include`.
 4. Make sure all the above three files/folders have correct permissions (just run `sudo chmod -R 775 DUOSDK/` for example, to change the permissions of the DUOSDK folder to rwxrwxr-x recursively). Just do that for all three files. Note: you **might** have to also change ownership to your username (look at `chown` command).
 5. Don't forget to run `ldconfig` again to reload your `.so` libraries (thanks to the awesome comment in this [SO question](http://stackoverflow.com/q/480764/341505)).
+6. If the camera device won't open, check that you have permissions on the usb device (run `chmod` if needed)
  
 ## Use the [ROS driver](https://github.com/l0g1x/DUO-Camera-ROS)
 1. Fork the [repository for the driver](https://github.com/l0g1x/DUO-Camera-ROS).
