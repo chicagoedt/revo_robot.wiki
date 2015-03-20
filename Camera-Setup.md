@@ -49,3 +49,7 @@ TODO
 1. Find the name of the image topic you want to display. I recommend using `rostopic list` or the node graph in `rqt`. Let's say your topic name is `/camera/image_raw`.
 2. Play your rosbag data using `rosbag play my_bag_name.bag`. You can use the `-l` parameter to make the bag loop like this `rosbag play -l my_bag_name.bag`.
 3. Now run the `image_view` node:  `rosrun image_view image_view image:=/camera/image_raw`. If you bagged compressed image data **which you should do**, then throw `_image_transport:=compressed` at the end of the previous command (this basically changes the `_image_transport` parameter to `compressed`).
+
+# Using image_transport republish to change compress/uncompress ROS image messages
+Example launch file code to republish a raw ROS Image stream into CompressedImage:
+> `<node pkg="image_transport" type="republish" name="republish" output="screen" args="raw in:=/left/image_raw compressed out:=/camera/image_raw"/>`
