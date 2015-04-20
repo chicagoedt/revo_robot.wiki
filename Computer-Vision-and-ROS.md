@@ -32,6 +32,7 @@ There's two approaches I can think of:
     * [Edmund Optics](http://www.edmundoptics.com/)
     * [Thor Labs](http://www.thorlabs.de/navigation.cfm?guide_id=2025)
 
+* [Axis Lens Guide](http://classic.www.axis.com/products/video/camera/about_cameras/lens.htm)
 * [Edmund Optics Imaging Resource Guide](http://www.edmundoptics.com/capabilities/imaging-optics/imaging-resource-guide)
 * Read all this about [lenses](http://www.ptgrey.com/KB/10694) and [here also](http://www.wikihow.com/Choose-a-Lens-Aperture-%28F-Stop%29).
 * What to lookout for: 
