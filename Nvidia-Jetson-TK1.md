@@ -1,5 +1,22 @@
-# Fresh Install (Flashing)
+# Install L4T 21.3.2 (Boot from SD card Image)
 
+The **first thing** that you need to do if you want to boot from an SD card image is flash the eMMC (Internal memory - 16gb). The reason you want to do this is so that the bootloader (u-boot) can be hard coded to always use the u-boot bootloader image from the internal memory. The reason you want to do this is so that in the case you pull out the SD card we will later setup to want and use, and still want to boot the Jetson without a SD card in it, the startup process will still be able to point to the path of the bootloader (u-boot). 
+
+So, in order to flash the internal memory first, you will want to first:
+
+`mkdir -p ~/Jetson/L4T_21.3`
+
+We will only be flashing R21.3 and not R21.3.2 because R21.3.2 is the modified Grinch Kernel that we will want on the SD card; we could put the grinch kernel on eMMC if we wanted to, but not necessary to just want to boot from SD Card.
+
+Next, grab the file for Linux4Tegra R21.3.0
+
+`wget http://developer.download.nvidia.com/embedded/L4T/r21_Release_v3.0/Tegra124_Linux_R21.3.0_armhf.tbz2`
+
+Then grab a sample linux root-filesystem
+
+`wget http://developer.download.nvidia.com/embedded/L4T/r21_Release_v3.0/Tegra_Linux_Sample-Root-Filesystem_R21.3.0_armhf.tbz2`
+
+# Old Config (L4T 19.3)
 1. Compile Kernel r19.3 (most stable with opencv4tegra lib release)
 2. Install ROS on ARM (Indigo)
 3. Install CUDA 6.0 https://developer.nvidia.com/linux-tegra-rel-19
