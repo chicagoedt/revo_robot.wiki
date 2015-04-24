@@ -33,3 +33,6 @@ Refer to [Jetson Performance](http://elinux.org/Jetson/Performance)
 http://devblogs.nvidia.com/parallelforall/low-power-sensing-autonomy-nvidia-jetson-tk1/
 
 https://github.com/xlz/libfreenect2/wiki/Jetson-TK1-HOWTO
+
+**Setup to Boot from SD CARD**
+https://devtalk.nvidia.com/default/topic/809821/flash-jetson-tk1-on-sd-card/
