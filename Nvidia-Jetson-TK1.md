@@ -72,7 +72,34 @@ Now we want to copy the sample root filesystem straight into /mnt/jetson:
 
 `sudo cp -a * /mnt/jetson && sync` **Make sure you dont forget the && sync**. (give this about 10 or so minutes)
 
-Once its done, then  
+Once its done, then unmount /mnt/jetson: `sudo umount /mnt/jetson` (**umount**, not u**n**mount)
+
+## Configure extlinux.conf boot entry for u-boot
+
+Now this part is kind of tricky and confusing. Here is the short breakdown of how the jetson u-boot bootloader works:
+
+By default, u-boot does a scan for all available **mmc** partitions; mmc0 being internal, mmc1 being SD Card. The default boot priority is set like so:
+
+1. SD Card (mmc1)
+2. eMMC (mmc0)
+3. ..few other types like SATA or USB
+
+This basically means that u-boot always first searches for an SD Card partition to be present (mmc1). If no SD Card partition is available, then it will look for the next candidate in the list (mmc0), which will most definetely be there since we already flashed the internal and the mmcblk0p1 partition will always be present. The boot priority can obviously be changed, but you need to connect to the jetson over serial and interrupt the boot sequence to get into the u-boot menu. We dont need to/dont necessarily want to either, so i wont go into that. 
+
+So the first thing you want to do is put the SD Card into the jetson. On Jetson, Type `lsblk` to make sure that mmcblk1p1 partition shows up. Now we will want to edit the `/boot/extlinux/extlinux.conf` file inside the SD Cards file system. So, we need to mount the SD Card partition to a temporary folder in /mnt, just like we did in the previous steps (make sure this is all done on jetson now):
+
+`sudo mkdir /mnt/sdcard` (Like i said, you can name it whatever you want)
+
+`sudo mount /dev/mmcblk1p1 /mnt/sdcard`
+
+Now go into the /mnt/sdcard directory and then go into the /boot/extlinux/ folder:
+
+`cd /mnt/sdcard/boot/extlinux`
+
+You should now see 5 files, two of which we only **care about**:
+
+* extlinux.conf
+* jetson
 
 
 
