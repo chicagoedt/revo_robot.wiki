@@ -142,9 +142,9 @@ We want to just copy what is in the jetson-tk1_extlinux.conf.sdcard into the ext
 
 `wget http://www.jarzebski.pl/files/jetsontk1/grinch-21.3.2/tegra124-jetson_tk1-pm375-000-c00-00.dtb -O /boot/tegra124-jetson_tk1-pm375-000-c00-00.dtb`
 
+Now you can reboot, and waaalaahhh :)
 
-
-
+------------------------------------------------
 
 # Old Config (L4T 19.3)
 1. Compile Kernel r19.3 (most stable with opencv4tegra lib release)
