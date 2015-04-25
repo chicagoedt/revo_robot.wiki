@@ -96,7 +96,7 @@ Now go into the /mnt/sdcard directory and then go into the /boot/extlinux/ folde
 
 `cd /mnt/sdcard/boot/extlinux`
 
-You should now see 5 files, two of which we only **care about**:
+List the files and you should now see 5 files, two of which we only **care about**:
 
 * **extlinux.conf**
 * jetson-tk1_extlinux.conf.emmc
@@ -105,6 +105,18 @@ You should now see 5 files, two of which we only **care about**:
 * jetson-tk1_extlinux.conf.ntp (i think its ntp, doesnt matter)
 
 You can look inside the extlinux.conf if you want, but basically it just describes to u-boot "If you chose me as a partition, here is the info for where to look for the kernel image i want you to load". So since as i said before, a SD Card partition is the first partition in u-boot search sequence, meaning, if u-boot recognizes that an SD Card partiton is available (mmc1) then it will load the /boot/extlinux/extlinux.conf file **from the SD Card partition**, and **NOT the eMMC partition**.
+
+NOTE: The extlinux.conf thats on the internal memory basically just points to where the kernel image on the internal partition is, vs. the extlinux.conf on SD Card partition points u-boot to the kernel image on the mmcblk1p1 partition. 
+
+So... back to being in the /mnt/sdcard/boot/extlinux folder...
+
+We want to just copy what is in the jetson-tk1_extlinux.conf.sdcard into the extlinux.conf
+
+`sudo cp jetson-tk1_extlinux.conf.sdcard extlinux.conf && sync`
+
+`cd ~/` and then un-mount /mnt/sdcard with `sudo umount /mnt/sdcard`
+
+`sudo reboot` and have fun :)
 
 
 
