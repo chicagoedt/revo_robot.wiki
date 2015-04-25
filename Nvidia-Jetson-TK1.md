@@ -116,7 +116,32 @@ We want to just copy what is in the jetson-tk1_extlinux.conf.sdcard into the ext
 
 `cd ~/` and then un-mount /mnt/sdcard with `sudo umount /mnt/sdcard`
 
-`sudo reboot` and have fun :)
+`sudo reboot` and the Jetson should now boot into the SD Card Image.
+
+### Add Grinch Kernel (R21.3.0 --> R21.3.2)
+
+(Credit goes to Santyago Jarzebski)
+
+(On Jetson)
+
+`cd ~/Downloads`
+
+`wget http://www.jarzebski.pl/files/jetsontk1/grinch-21.3.2/zImage`
+
+`wget http://www.jarzebski.pl/files/jetsontk1/grinch-21.3.2/jetson-tk1-grinch-21.3.2-modules.tar.bz2`
+
+`wget http://www.jarzebski.pl/files/jetsontk1/grinch-21.3.2/jetson-tk1-grinch-21.3.2-firmware.tar.bz2`
+
+`sudo tar -C /lib/modules -vxjf jetson-tk1-grinch-21.3.2-modules.tar.bz2`
+
+`sudo tar -C /lib -vxjf jetson-tk1-grinch-21.3.2-firmware.tar.bz2`
+
+`sudo cp zImage /boot/zImage`
+
+*_Enable SPI and replace .dtb file_*
+
+`wget http://www.jarzebski.pl/files/jetsontk1/grinch-21.3.2/tegra124-jetson_tk1-pm375-000-c00-00.dtb -O /boot/tegra124-jetson_tk1-pm375-000-c00-00.dtb`
+
 
 
 
