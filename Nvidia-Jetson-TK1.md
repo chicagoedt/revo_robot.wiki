@@ -50,6 +50,14 @@ Take the SD Card and connect it to your PC; you can get a SDcard-USB adaptor. On
 
 Search for it and open it. Once you open it, then in the upper right corner you should see a dropdown box with different partitions (e.g. /dev/sda). Drop the box down and select the SD Card partition (for me it is /dev/sdb and the size says ~32gb, so thats the one i want). Select whatever partitions are in there and delete it all so that you have ~32gb of unallocated space. Then right click on the unallocated space, and select create new. Select `ext4` and give it a label of `R21.3.2`. Once you do this, you should then see a partition `/dev/sdb1'. It may seem confusing, but on x86 machines, an SD Card shows up like /dev/sdb , and on ARM boards it shows up as /dev/mmcblk1p1 , which makes sense since as i mentioned before mmcblk1p1 is the partition name for a SD card.
 
+Then I ejected the SD Card from my computer, and plugged it into the jetson (which should already be booted into the internal memory). 
+
+`lsblk` will show you all the mmcblk partitions; you should see both the mmcblk0p1 (eMMC) and mmcblk1p1 (SDCard).
+
+`sudo mkfs.ext4 /dev/mmcblk1p1` Will then properly create the ext4 partiton on mmcblk0p1 (not sure if this could/or was already done in gparted, but doesnt hurt to re-partition if it was already done in gparted).
+
+
+
 
 
 
