@@ -1,5 +1,6 @@
 # Install L4T 21.3.2 (Boot from SD card Image)
 
+## Flash Internal Memory First
 The **first thing** that you need to do if you want to boot from an SD card image is flash the eMMC (Internal memory - 16gb). The reason you want to do this is so that the bootloader (u-boot) can be hard coded to always use the u-boot bootloader image from the internal memory. The reason you want to do this is so that in the case you pull out the SD card we will later setup to want and use, and still want to boot the Jetson without a SD card in it, the startup process will still be able to point to the path of the bootloader (u-boot). 
 
 So, in order to flash the internal memory first, you will want to first:
@@ -15,6 +16,43 @@ Next, grab the file for Linux4Tegra R21.3.0
 Then grab a sample linux root-filesystem
 
 `wget http://developer.download.nvidia.com/embedded/L4T/r21_Release_v3.0/Tegra_Linux_Sample-Root-Filesystem_R21.3.0_armhf.tbz2`
+
+`cd ~/Jetson/L4T_21.3`
+
+`tar -xvf Tegra124_Linux_R21.3.0_armhf.tbz2`
+
+`cd Linux_for_Tegra/rootfs`
+
+`sudo tar xpf ../../Tegra_Linux_Sample-Root-Filesystem_R21.3.0_armhf.tbz2`
+
+`cd ..`
+
+`sudo ./apply_binaries.sh`
+
+Now once thats done, you have to make sure you put the Jetson into recovery mode, and the micro usb is plugged into the jetson, and into the computer you are on. You can do so by:
+* Hold the Recovery Button (3rd farthest away from Molex Power Connector) and then press the Reset button (Middle), let go of reset, keep holding the recovery button for about 2-3 more seconds.
+
+Then type:
+
+sudo ./flash.sh jetson-tk1 mmcblk0p1 
+
+mmcb1k**0**p1 is the partition for the internal memory. mmcb1k**1**p1 is the partition for an SD Card.
+
+This will be close to a 30 minute wait as the flash script is generating a system.img file and then copying over 15 gigs of data from the computer your are on over to the jetson, through the usb cable going between them.
+
+## Make an SD Card Image for Jetson
+
+### Format/Partition SD Card as ext4 file-system
+
+Take the SD Card and connect it to your PC; you can get a SDcard-USB adaptor. On Ubuntu there is a application called "G-parted". Make sure it is installed:
+
+`sudo apt-get install gparted`
+
+Search for it and open it. Once you open it, then in the upper right corner you should see a dropdown box with different partitions (e.g. /dev/sda). Drop the box down and select the SD Card partition (for me it is /dev/sdb and the size says ~32gb, so thats the one i want). Select whatever partitions are in there and delete it all so that you have ~32gb of unallocated space. Then right click on the unallocated space, and select create new. Select `ext4` and give it a label of `R21.3.2`. Once you do this, you should then see a partition `/dev/sdb1'. It may seem confusing, but on x86 machines, an SD Card shows up like /dev/sdb , and on ARM boards it shows up as /dev/mmcblk1p1 , which makes sense since as i mentioned before mmcblk1p1 is the partition name for a SD card.
+
+
+
+
 
 # Old Config (L4T 19.3)
 1. Compile Kernel r19.3 (most stable with opencv4tegra lib release)
