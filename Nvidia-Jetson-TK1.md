@@ -17,7 +17,7 @@ Then grab a sample linux root-filesystem
 
 `wget http://developer.download.nvidia.com/embedded/L4T/r21_Release_v3.0/Tegra_Linux_Sample-Root-Filesystem_R21.3.0_armhf.tbz2`
 
-`cd ~/Jetson/L4T_21.3`
+`cd ~/Jetson/L4T_21_3`
 
 `tar -xvf Tegra124_Linux_R21.3.0_armhf.tbz2`
 
@@ -56,6 +56,23 @@ Then I ejected the SD Card from my computer, and plugged it into the jetson (whi
 
 `sudo mkfs.ext4 /dev/mmcblk1p1` Will then properly create the ext4 partiton on mmcblk0p1 (not sure if this could/or was already done in gparted, but doesnt hurt to re-partition if it was already done in gparted).
 
+`sudo umount /dev/mmcblk1p1` to properly eject the SD Card from jetson and plug it back into your x86 machine. 
+
+Remember, now that we are on x86 the SD Card partition will show up as `/dev/sdb1`. What we want to do now is copy the sample root file system files that we originally downloaded in the beginning, straight into the SD Card. **You have to mount the SD Card in a special way to do this:**
+
+`mkdir /mnt/jetson`  <--- Creating a temporary folder. You can name it whatever: (e.g. /dev/superguyyy)
+
+Then we want to mount the SD Card partition to the /mnt/jetson folder we just created. This will allow us to properly be able to normally edit files in a already-partitioned device.
+
+`sudo mount /dev/sdb1 /mnt/jetson`
+
+Now we want to copy the sample root filesystem straight into /mnt/jetson:
+
+`cd ~/Jetson/L4T_21_3/Linux_for_Tegra/rootfs`
+
+`sudo cp -a * /mnt/jetson && sync` **Make sure you dont forget the && sync**. (give this about 10 or so minutes)
+
+Once its done, then  
 
 
 
