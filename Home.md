@@ -13,6 +13,7 @@
 * Your camera must be [calibrated with a checkerboard pattern](http://wiki.ros.org/camera_calibration#Camera_Calibrator) first. Make sure you use the correct settings. This will produce a yaml calibration file, which you must place in the folder `line_detection/misc/calibration_data/`, named as `aptina_960.yaml` for now.
 * Now, figure out what ROI (region of interest) settings you will have, and set the values in the `roi.yaml` file that's in the line_detection folder.
 * Run the `pixel_to_coordinate_calculator` node, which should write all the coordinates of each pixel (only within ROI) to a file at `line_detection/misc/training_images/pixel_coordinates.npy`. This file will be read by the final stage in line_detection, when we want to create a pointcloud for every line image.
+* Make sure the pointgrey camera driver has `packet_size` 1400 and `packet_delay` 0.
 
 # How to Use Scipio
 ## ROS
