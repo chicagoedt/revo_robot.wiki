@@ -19,6 +19,7 @@
 Using a library (image_geometry) function called [projectPixelTo3dRay(uv)](http://docs.ros.org/api/image_geometry/html/python/#image_geometry.PinholeCameraModel.projectPixelTo3dRay), a 3d ray (from the center of the camera) that represents the pixel in the 3d world is calculated. This is done for every pixel (and it's given in the camera_optical frame).
 
 The camera_optical frame has the Z axis pointing away from the camera into the image, and the X axis pointing to the right, and the Y axis pointing down (the X and Y axes correspond to the image frame). This is the frame image_geometry works with, and is different from the camera frame (which is the camera in real life, with Z pointing up, X pointing forwards, and Y pointing left). Set up a static tf between camera_optical and camera to fix this.
+![camera_optical vs camera frame](http://i.imgur.com/4hIJCsK.png)
 
 Now, since these 3d rays we got are in the camera_optical frame, we have to transform them into the base_link frame (the base of the robot, which has a Z origin starting at the ground plane). Once they are transformed, you simply find the intersection of these rays with the ground plane defined by z=0. The point where they intersect will give you the x and y coordinate in real life where the pixel will lie (the Z is assumed zero). The node `pixel_to_coordinate_calculator` is run once (uses camera intrinsics and the TFs for extrinsics), and then it calculates these x and y intersections for each pixel, and writes them to a file.
 
