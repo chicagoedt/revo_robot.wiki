@@ -1,3 +1,12 @@
+# Pointgrey GigE cameras
+* Use the [pointgrey driver](https://github.com/ros-drivers/pointgrey_camera_driver).
+* Make sure your entire network (from camera to PC) can do GigE speeds.
+* Subscribe to /camera/image_color for debayered raw images.
+* Fix some bugs they have causing it to crash very often.
+
+## How to setup multiple ethernet cameras
+* do [this](http://www.ptgrey.com/KB/10351)
+
 # How to get the DUO mini-lx camera up and running in ROS (using our [ROS driver](https://github.com/l0g1x/DUO-Camera-ROS))
 ## Installing the SDK and libraries (essentially just DUOLib.h and libduo.so), assuming Ubuntu 12.04 (should work on 14.04 but not tested)
 
@@ -15,9 +24,6 @@
 
 ## Obviously, you have to have the DUO mini-lx camera connected through USB.
 1. Don't break it. Seriously, Krystian will **kill** you! In general, you should never have access to it without Krystian's direct supervision.
-
-# How to setup multiple ethernet cameras
-* do [this](http://www.ptgrey.com/KB/10351)
 
 # How to get the stereo camera ([Bumblebee2](http://www.ptgrey.com/bumblebee2-stereo-vison-03-mp-color-firewire-1394a-38mm-sony-icx424-camera)) up and running in ROS
 ## Plug 'er in
