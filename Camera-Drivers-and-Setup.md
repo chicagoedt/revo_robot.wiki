@@ -40,16 +40,3 @@ TODO
 2. Start up the `usb_cam` ROS node (USB camera driver). You can just use launch files (look in the launch folder inside the `line_detection` package).
 3. Make sure the `image_proc` node is running. It's just a node that takes in your raw image data (from `usb_cam`) and removes distortion. It publishes `image_rect_color`, which is probably what you want to use. You can find that in the launch files mentioned above.
 4. You can bag images and stuff if you want (see the Bumblebee section above).
-
-# How to `rosbag` (record) camera image data
-1. Make sure the topic you want to record camera messages from is running. Use `image_view` to check (see below section).
-2. run `rosbag record -O my_bag_name.bag /camera/image_raw/compressed`. This assumes you want your output bag file to be named `my_bag_name.bag`, and that the topic you're recording is named `/camera/image_raw/compressed`. **Make sure you only record compressed image data! See [this issue](https://github.com/chicagoedt/Software_IGVC/issues/21) for details.**
-
-# How to display `rosbag`'ged camera data in ROS using `image_view`
-1. Find the name of the image topic you want to display. I recommend using `rostopic list` or the node graph in `rqt`. Let's say your topic name is `/camera/image_raw`.
-2. Play your rosbag data using `rosbag play my_bag_name.bag`. You can use the `-l` parameter to make the bag loop like this `rosbag play -l my_bag_name.bag`.
-3. Now run the `image_view` node:  `rosrun image_view image_view image:=/camera/image_raw`. If you bagged compressed image data **which you should do**, then throw `_image_transport:=compressed` at the end of the previous command (this basically changes the `_image_transport` parameter to `compressed`).
-
-# Using image_transport republish to change compress/uncompress ROS image messages
-Example launch file code to republish a raw ROS Image stream into CompressedImage:
-> `<node pkg="image_transport" type="republish" name="republish" output="screen" args="raw in:=/left/image_raw compressed out:=/camera/image_raw"/>`
