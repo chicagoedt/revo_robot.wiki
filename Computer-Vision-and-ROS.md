@@ -18,12 +18,18 @@
 * [Notes on Images in ROS](http://www.cse.sc.edu/~jokane/teaching/574/notes-images.pdf)
 * Besides the image_resizer we have, you can also compress/decompress images in rosbags by playing them and recording them at the same time using the different transport (compressed or not). Also, check out [this](https://github.com/ros/rosbag_image_compressor) image_compressor node (this one uses PNG compression).
 
-## Going from Image coordinates (pixels) to World coordinates (x,y,z relative to camera)
-There's two approaches I can think of:
+# How to `rosbag` (record) camera image data
+1. Make sure the topic you want to record camera messages from is running. Use `image_view` to check (see below section).
+2. run `rosbag record -O my_bag_name.bag /camera/image_raw/compressed`. This assumes you want your output bag file to be named `my_bag_name.bag`, and that the topic you're recording is named `/camera/image_raw/compressed`. **Make sure you only record compressed image data! See [this issue](https://github.com/chicagoedt/Software_IGVC/issues/21) for details.**
 
-1. [This answer here](http://stackoverflow.com/questions/22389896/finding-the-real-world-coordinates-of-an-image-point). The main idea is that given an intrinsic camera matrix (obtained from calibration), we can multiply the inverse intrinsic matrix by the pixel coordinates to get a normalized x,y,z coordinate (think of this as the 3d Ray coming out from the center of the camera), which we will intersect with the ground plane (fixed known height). We can then solve for actual x and y coordinates.
+# How to display `rosbag`'ged camera data in ROS using `image_view`
+1. Find the name of the image topic you want to display. I recommend using `rostopic list` or the node graph in `rqt`. Let's say your topic name is `/camera/image_raw`.
+2. Play your rosbag data using `rosbag play my_bag_name.bag`. You can use the `-l` parameter to make the bag loop like this `rosbag play -l my_bag_name.bag`.
+3. Now run the `image_view` node:  `rosrun image_view image_view image:=/camera/image_raw`. If you bagged compressed image data **which you should do**, then throw `_image_transport:=compressed` at the end of the previous command (this basically changes the `_image_transport` parameter to `compressed`).
 
-2. Using a library (image_geometry) function called [projectPixelTo3dRay(uv)](http://docs.ros.org/api/image_geometry/html/python/#image_geometry.PinholeCameraModel.projectPixelTo3dRay), which will give us that 3D ray. Then we intersect it with our ground plane.
+# Using image_transport republish to change compress/uncompress ROS image messages
+Example launch file code to republish a raw ROS Image stream into CompressedImage:
+> `<node pkg="image_transport" type="republish" name="republish" output="screen" args="raw in:=/left/image_raw compressed out:=/camera/image_raw"/>`
 
 # Cameras and Lenses
 * List of companies: 
