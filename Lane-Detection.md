@@ -31,3 +31,4 @@ This file is used as a look-up table during every frame during an actual run. Fo
 # TODOs
 * Look into clustering.
 * Look into ml/statistical-learning methods for lane detection
+* Varying intensities of line points in the pointcloud (not binary). Also look at [Bayesian inference](https://en.wikipedia.org/wiki/Bayesian_inference) and the Bayes++ library
